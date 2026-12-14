@@ -16,6 +16,12 @@ export function SchoolIcon({ kind, className = "w-7 h-7" }) {
   switch (kind) {
     case "sandbox":
       return <svg {...props}><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10M8 5l9 5" /></svg>;
+    case "music":
+      return <svg {...props}><path d="M9 17V5l12-2v12M9 9l12-2" /><ellipse cx="6" cy="17.5" rx="3" ry="2.5" /><ellipse cx="18" cy="15.5" rx="3" ry="2.5" /></svg>;
+    case "video":
+      return <svg {...props}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M6 4v16M18 4v16M2 9h4m-4 6h4m12-6h4m-4 6h4M10 9l5 3-5 3z" /></svg>;
+    case "blender":
+      return <svg {...props}><path d="m12 2 9 7-3 10-6 3-6-3L3 9zM3 9l9 4 9-4m-9 4v9M6 19l6-17 6 17" /></svg>;
     case "roblox":
       return <svg {...props}><path d="M2 20h5v-5h5v-5h5V4m0 0 5 2-5 2M3 8h5M5.5 5.5v5" /></svg>;
     case "game":

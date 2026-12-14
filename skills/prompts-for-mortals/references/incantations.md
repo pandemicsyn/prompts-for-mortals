@@ -16,6 +16,9 @@ Choose by the primary user action. Use the matrix stack together with the matchi
 | `bot` | The Messenger Spirit | Discord bot, slash command, interaction endpoint | Hono, Cloudflare Workers, discord-interactions, D1 or KV | Cloudflare Workers |
 | `game` | The Pocket Arcade | 3D browser game, arcade, touch controls | Three.js, Vite, TypeScript, Rapier, Howler.js | Cloudflare Workers static assets |
 | `roblox` | The Skybound Steps | Roblox obby, obstacle course, Roblox platformer | Roblox Studio, Luau, Studio MCP | Local Studio playtest |
+| `music` | The Arcane Orchestra | drum machine, beat maker, step sequencer | Tone.js, Web Audio, Vite, TypeScript | Local browser |
+| `video` | The Moving Picture | rendered video, title sequence, motion graphics | Remotion, React, TypeScript | Local MP4 and poster PNG |
+| `blender` | The Sculptor | Blender MCP, prop modeling, GLB export | Blender, MCP for Blender, Python, glTF | Local Blender scene and GLB |
 | `agent` | The Clockwork Golem | AI agent, tool calls, scheduled tasks | Cloudflare Agents SDK, Workers AI, Durable Objects, TypeScript | Cloudflare Workers |
 | `art` | The Living Canvas | generative art, seeded animation, interactive canvas | p5.js, WebGL, Vite, TypeScript | Local browser |
 | `data` | The Scrying Glass | local data explorer, SQL, CSV, JSON, Parquet | DuckDB-Wasm, Observable Plot, React, Vite, TypeScript | Local browser |
@@ -115,6 +118,21 @@ Keep each cantrip focused on one experience. Use Vitest for new JS projects. In 
 - Follow [Studio MCP setup](https://create.roblox.com/docs/studio/mcp). Confirm the active place before editing. Use native parts, strict Luau and built-in controls. Skip external scaffolding and Beachside.
 - Build three stretches of five obstacles. Introduce fading tiles, moving platforms and rotating beams progressively. Track each player's checkpoint on the server after 5 and 10, with a finish at 15.
 - Play through without shortcuts. Verify falls, touch controls and two players at different checkpoints. Show screenshots and distinguish tested behavior from unverified steps. Ask before publishing.
+
+### `music`
+
+- Make a 16-step pattern with synthesized kick, snare, hi-hat and pitched bell. Unlock audio with `Tone.start()` on Play. Use the transport callback time for notes and dispose of old schedules.
+- Support touch and keyboard. Test restart, wraparound and paused share links with notes, mutes and tempo.
+
+### `video`
+
+- Start with a blank Remotion project and matching versions of all Remotion packages. Use typed props, local assets and deterministic frame-based animation.
+- Default to a 12-second 1080p title sequence at 30 fps. Render a poster frame and H.264 MP4, verify timing and readability, and provide the exact rerender commands.
+
+### `blender`
+
+- Read the [community MCP for Blender setup guide](https://github.com/ahujasid/mcp-for-blender). Ask before installing. Inspect the active scene, isolate new work in a named collection and preserve the original file.
+- Block out one editable prop, inspect several views and refine its geometry. Check scale, pivot and normals. Save a new .blend, render a PNG and reimport the prop-only GLB separately to verify materials and orientation.
 
 ### `agent`
 
