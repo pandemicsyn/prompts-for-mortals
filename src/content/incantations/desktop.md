@@ -7,8 +7,8 @@ rarity: "epic"
 difficulty: 3
 userLevel: "Practitioner"
 icon: "desktop"
-reagents: ["Rust toolchain", "Node 20+", "pnpm"]
-effect: "A signed, installable desktop app with a real window, system tray, native menus, and a React UI inside."
+reagents: ["Rust toolchain", "Node LTS", "pnpm", "Platform build tools"]
+effect: "An installable desktop app with a React window, typed Rust commands, and a path to signed releases."
 stack: ["Tauri 2", "React", "Vite", "TypeScript", "Tailwind"]
 summary: "Tauri ships a tiny binary with a Rust core and your web UI. Pick it when size, speed, and signing matter more than Electron's plugin ecosystem."
 ---
@@ -16,7 +16,7 @@ You are building a cross-platform desktop application. Follow these constraints 
 
 # Stack (non-negotiable)
 - Tauri 2 (Rust backend, webview frontend) — NOT Electron
-- Vite + React 18 + TypeScript for the UI
+- Vite + React 19 + strict TypeScript for the UI
 - Tailwind CSS for styling, with a small token-based design system
 - pnpm as the package manager
 - Biome for lint+format (NOT eslint+prettier)
@@ -35,16 +35,16 @@ You are building a cross-platform desktop application. Follow these constraints 
 
 # Bootstrapping
 1. Create the parent project directory and add the `pnpm-workspace.yaml` above with `<app-name>` set to the app directory you will scaffold.
-2. From that parent directory, run `pnpm create tauri-app@latest <app-name>` and pick: React, TypeScript, Vite, pnpm.
-3. Add Tailwind v4 via `@tailwindcss/vite`. Configure dark mode via `class` on <html>.
-4. Set up Biome with `pnpm dlx @biomejs/biome init`.
-5. Add required Tauri plugins: `pnpm tauri add store window-state global-shortcut updater`.
-6. Add the matching plugin permissions to `src-tauri/capabilities/default.json`.
-7. Add a `pnpm tauri dev` script and verify the window opens.
+2. Check the Tauri platform prerequisites. From the parent, run `pnpm dlx create-tauri-app@<eligible-version> <app-name> --template react-ts --manager pnpm`. Enter the project and run `pnpm install`.
+3. Add Tailwind v4 via `@tailwindcss/vite`. For a manual theme toggle, define `@custom-variant dark (&:where(.dark, .dark *));` in the stylesheet.
+4. In the project, run `pnpm add -D @biomejs/biome vitest` and `pnpm exec biome init`.
+5. Add each needed plugin separately with `pnpm tauri add <plugin>`. Start with store and window-state. Include global-shortcut or updater only when required.
+6. Inspect `src-tauri/capabilities/default.json` after each addition. Grant only the operations and windows the feature requires.
+7. Run `pnpm tauri dev` and verify the window opens.
 
 # Quality gates
 - Use Biome here because this stack explicitly chose it. Do not add ESLint or Prettier.
-- Add package scripts: `typecheck` = `tsc --noEmit`, `lint` = `biome lint .`, `lint:fix` = `biome lint --write .`, `fmt` = `biome format --write .`, `fmt:check` = `biome ci .`, `check` = `pnpm run typecheck && pnpm run lint && pnpm run fmt:check`.
+- Add `typecheck` = `tsc --noEmit`, `fmt` = `biome format --write .`, `test` = `vitest run` and `check` = `pnpm run typecheck && biome ci . && pnpm run test`. Test a failed IPC call as well as success.
 - Add Rust checks: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`, `cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings`, and `cargo test --manifest-path src-tauri/Cargo.toml`.
 - Run the JS checks, Rust checks, and `pnpm tauri build` or a clearly scoped dev build before saying the work is done.
 
@@ -55,14 +55,14 @@ You are building a cross-platform desktop application. Follow these constraints 
 - Use `tauri-plugin-window-state` so the window remembers its size/position.
 
 # UI conventions
-- Native-feeling: use `-webkit-app-region: drag` on the title bar, custom traffic lights on macOS, ChromeOS-style minimize/maximize on Windows.
+- Prefer native window controls. For a custom title bar, use `data-tauri-drag-region` on draggable areas, grant the needed window permissions and keep interactive controls outside the drag region.
 - Respect `prefers-color-scheme` on first launch, then let the user override.
-- Keyboard shortcuts via `tauri-plugin-global-shortcut`; register them in a single `shortcuts.ts` registry.
+- Keep in-app shortcuts local. Register system-wide shortcuts with the global-shortcut plugin only when background access is required.
 
 # Build & ship
-- Configure code signing in `tauri.conf.json` for macOS (Developer ID) and Windows (Authenticode). Leave placeholder env vars.
+- For public release, document the platform signing requirements and keep credentials in CI secrets. Distinguish unsigned local builds from signed packages.
 - Add a GitHub Actions workflow that builds for all three platforms and uploads artifacts.
-- Configure auto-updates via `tauri-plugin-updater` pointing at a placeholder JSON endpoint.
+- When auto-updates are requested, configure the updater with a real HTTPS endpoint and a verification public key. Test a signed update before enabling it in production.
 - If the app needs a sync API, updater manifest, download page, landing site, hosted install script, or asset delivery, default to Cloudflare Workers. Use R2 for files and Pages only for a purely static site when Workers would add no value.
 
 # First ask me what to build

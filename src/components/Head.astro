@@ -19,6 +19,7 @@ const socialImage = new URL(id ? `/og/${id}.png` : "/og-image.png", Astro.site);
 <link rel="icon" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap.xml" />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Prompt index for language models" />
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="All complete prompts" />
 {id && <link rel="alternate" type="text/markdown" href={promptLinks(id).markdownUrl} title="Prompt in Markdown" />}
 <meta property="og:site_name" content={siteName} />
 <meta property="og:title" content={title} />

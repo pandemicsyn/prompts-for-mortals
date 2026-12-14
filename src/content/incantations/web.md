@@ -7,7 +7,7 @@ rarity: "legendary"
 difficulty: 4
 userLevel: "Practitioner"
 icon: "web"
-reagents: ["Node 20+", "D1 or PlanetScale", "Stripe & Resend keys"]
+reagents: ["Node 24 LTS", "D1 or PlanetScale", "Stripe & Resend keys"]
 effect: "A production-grade TanStack Start app: auth, database, billing, transactional email, deployed on Cloudflare Workers."
 stack: ["TanStack Start", "Cloudflare Workers", "Drizzle", "Better Auth", "Stripe", "Resend"]
 summary: "TanStack Start gives you full-stack React without betting the app on a single host. Workers, D1, PlanetScale, and Drizzle keep the deployment honest."
@@ -26,7 +26,7 @@ You are building a full-stack web application. Follow these constraints EXACTLY:
 - Database: Cloudflare D1 by default; PlanetScale for production relational workloads that need managed scale, branching, or MySQL compatibility. Do not use Neon.
 
 # Supply-chain defaults
-- Use pnpm for JavaScript dependencies.
+- Use a current Node 24 LTS patch and pnpm. Check package engine requirements before scaffolding.
 - Before any `pnpm create`, `pnpm dlx`, or `pnpm add` resolves packages, create the parent `pnpm-workspace.yaml` from inside the directory where the command will run:
   ```yaml
   packages:
@@ -35,21 +35,20 @@ You are building a full-stack web application. Follow these constraints EXACTLY:
   resolutionMode: highest
   ```
 - NEVER add `minimumReleaseAgeExclude`. If a required package is too fresh, pin to the newest compatible version that is at least three days old. If no compatible package set exists yet, stop and say the stack needs to wait for packages to age into policy.
-- To find the newest allowed version, run `pnpm view <package> time --json` and choose the newest stable version older than the three-day cutoff.
+- Resolve each scaffold CLI and plugin against `pnpm view <package> time --json`, engine requirements and peer ranges. Replace `<allowed>` below with the newest compatible stable version outside the cutoff. Skip automatic installation when scaffolding. If the generator writes a nested workspace file, merge the age settings into the effective workspace before installing.
+- For fresh Workers projects use Cloudflare CLI 1.x (`cf`) and `cloudflare.config.ts`. Check `cf --version` and use an age-eligible release of the official `cf` package. For existing Wrangler projects keep their working configuration and scripts unless migration is requested. Never mix project configurations. Keep remote provisioning, production migrations and deployment separate from local validation and obtain permission before running them.
 
 # Bootstrapping
-1. Create the parent project directory and add the `pnpm-workspace.yaml` above with `<app-name>` set to the app directory you will scaffold.
-2. From that parent directory, run `pnpm create cloudflare@latest <app-name> --framework=tanstack-start --no-deploy --no-open --no-git`. Do not add `--accept-defaults`; current C3 can otherwise scaffold the generic Worker template instead of TanStack Start.
-3. Add shadcn/ui using the current TanStack Start-compatible CLI: `pnpm dlx shadcn@latest init --template start`. Answer the prompts explicitly: TypeScript = yes, CSS variables = yes, and choose the closest neutral preset/style. Do not assume old flags like `--base-color neutral` exist.
-4. Install app dependencies: `pnpm add better-auth @t3-oss/env-core sonner stripe resend react-email zod`.
-5. Install Drizzle and the chosen database driver. For D1: `pnpm add drizzle-orm` + `pnpm add -D drizzle-kit wrangler`. For PlanetScale: `pnpm add drizzle-orm @planetscale/database` + `pnpm add -D drizzle-kit`.
-6. Wire Better Auth with the Drizzle adapter and `tanstackStartCookies()` as the final plugin BEFORE building any pages.
-7. Configure Wrangler for Workers deployment, including `nodejs_compat` or `nodejs_als` if Better Auth/runtime dependencies need AsyncLocalStorage support. The deploy script should build the app and run `wrangler deploy`.
+1. From the prepared parent directory run `pnpm dlx @tanstack/cli@<allowed> create --help`. Scaffold a React TanStack Start project with pnpm, strict TypeScript and Tailwind using the installed CLI's options. Skip hosting add-ons and automatic installs. Review the manifest and run `pnpm install`.
+2. Run `cf init .` in the app. Verify Cloudflare detected the full-stack project. Check the Cloudflare Vite plugin targets the `ssr` environment, runs before the TanStack Start plugin and uses `@tanstack/react-start/server-entry` unless you need a custom Worker entry. Verify a server route runs in the Workers runtime before adding authentication. Enable `nodejs_compat` for server dependencies that need Node APIs.
+3. Initialize shadcn/ui in the existing project with `pnpm dlx shadcn@<allowed> init`. Check the CSS entry, aliases and theme variables before adding components.
+4. Install `better-auth`, `@t3-oss/env-core`, `sonner`, `stripe`, `resend`, `react-email`, `zod`, `drizzle-orm` and dev dependency `drizzle-kit`. Add `@planetscale/database` only when targeting PlanetScale MySQL.
+5. Configure D1 as a local Worker binding by default. Generate the Better Auth schema for the selected Drizzle provider and include it in migration generation. Mount the auth handler for GET and POST at `src/routes/api/auth/$.ts`. Verify sign-in, session cookies and sign-out on a protected route.
 
 # Quality gates
 - Install quality tooling before feature work: `pnpm add -D oxlint oxfmt vitest typescript`.
 - Add package scripts: `typecheck` = `tsc --noEmit`, `lint` = `oxlint`, `lint:fix` = `oxlint --fix`, `fmt` = `oxfmt`, `fmt:check` = `oxfmt --check`, `test` = `vitest run`, `test:watch` = `vitest`, `check` = `pnpm run typecheck && pnpm run lint && pnpm run fmt:check && pnpm run test`.
-- Keep `build`, `preview`, and `deploy` scripts explicit. `deploy` should build TanStack Start, then run `wrangler deploy`.
+- Keep `build`, `preview`, and `deploy` scripts explicit. For new Workers projects run `cf deploy --dry-run` before publishing with `cf deploy`. Test access denial, duplicate Stripe webhook delivery and a failed email using test credentials or fixtures.
 - Run the TanStack dev server or build once before raw `tsc --noEmit` so `src/routeTree.gen.ts` exists.
 - Run `pnpm run check` and `pnpm run build` before saying the work is done.
 
@@ -70,8 +69,9 @@ You are building a full-stack web application. Follow these constraints EXACTLY:
 # Production checklist
 - Env vars typed via `@t3-oss/env-core`. App refuses to start if any required binding or secret is missing.
 - Rate limit auth + payment routes with Cloudflare rate limiting/WAF where available, or Upstash Ratelimit if the app needs an app-level fallback.
-- Set up `pnpm db:generate` and `pnpm db:migrate` scripts. For D1, migrations apply through `pnpm wrangler d1 migrations apply <DATABASE_OR_BINDING> --remote`. For PlanetScale, migrations target the PlanetScale branch workflow. Migrations are checked into git.
-- Add a `/api/health` route and a Cloudflare scheduled Worker/cron trigger or external uptime check that pings it.
+- Set up `pnpm db:generate` and `pnpm db:migrate` scripts. For D1, point the CLI at the generated SQL migrations directory and apply locally first using `cf d1 migrations apply` with `--local`. Require an explicit production target for remote changes. For PlanetScale, migrations target the PlanetScale branch workflow. Migrations are checked into git.
+- Use Stripe Checkout for new subscriptions and the Customer Portal for management. Verify webhook signatures over the raw body, deduplicate event IDs and update entitlements server-side. Keep private keys in Worker secrets.
+- Add a `/api/health` route and exercise it against the production build locally.
 
 # First ask me what to build
 Before creating files, ask what full-stack web app I want to build in plain English.

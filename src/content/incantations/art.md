@@ -18,7 +18,7 @@ Build a generative art studio in the browser using p5.js in WebGL mode, Vite and
 Before installing, list the project under packages in the parent pnpm-workspace.yaml. Set minimumReleaseAge to 4320 and resolutionMode to highest. Allow no age exceptions.
 
 - Create one striking composition. Let a finger or mouse bend the pattern. Give me a new seed button, a palette picker and two controls that noticeably change the piece.
-- Seed randomness and noise. Store the seed, controls, pointer position and animation frame in a share link that opens paused. The same inputs should recreate the same image.
+- Use `randomSeed()` and `noiseSeed()`. Draw from an explicit frame number, independent of elapsed time and previous frames. Share the seed, controls, normalized pointer position, aspect ratio and frame in a URL that opens paused.
 - Include fullscreen, pause, reduced motion and a PNG export at 2× resolution that preserves the current framing.
 
 Before feature work, add a check script for type checks, lint, format checks and Vitest. Test the shared settings round trip, reopen a link and inspect the exported PNG. Run pnpm check and pnpm build. Give me the local run command and a favorite seed to try.

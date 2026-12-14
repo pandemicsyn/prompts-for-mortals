@@ -10,6 +10,8 @@ export const GET: APIRoute = async ({ site }) => {
     `# ${siteName}`,
     "",
     "> AI coding prompts for Claude and Codex. Spells scaffold full projects. Cantrips are short prompts for focused builds. Each Markdown link contains the complete copyable prompt.",
+    "",
+    `[All complete prompts in one file](${new URL("/llms-full.txt", site)})`,
   ];
   for (const kind of ["spell", "cantrip"]) {
     lines.push("", kind === "spell" ? "## Spells" : "## Cantrips", "");

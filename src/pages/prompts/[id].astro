@@ -1,15 +1,36 @@
 ---
-import { findPrompt, promptLinks, siteName } from "../../catalog";
+import { getCollection } from "astro:content";
+import { promptLinks, siteName } from "../../catalog";
 import Head from "../../components/Head.astro";
 import { SchoolIcon } from "../../components/PromptGrimoire.jsx";
 import "../../styles/global.css";
 
-const entry = await findPrompt(Astro.params.id);
+const catalog = await getCollection("incantations");
+const entry = catalog.find(item => item.data.id === Astro.params.id);
 if (!entry) return new Response("Prompt not found", { status: 404 });
 const { data } = entry;
 const prompt = (entry.body ?? "").trim();
 const { pageUrl, markdownUrl } = promptLinks(data.id);
-const title = `${data.title} | ${data.subtitle} | ${siteName}`;
+const topics: Record<string, [string, string, string]> = {
+  static: ["Astro website and blog", "web", "art"],
+  web: ["TanStack Start full-stack app", "api", "static"],
+  game: ["Three.js browser game", "art", "mobile"],
+  art: ["p5.js generative art", "game", "data"],
+  agent: ["Cloudflare AI agent", "bot", "api"],
+  api: ["Hono API on Cloudflare Workers", "web", "bot"],
+  mobile: ["Expo React Native app", "desktop", "api"],
+  desktop: ["Tauri desktop app", "cli", "mobile"],
+  extension: ["WXT browser extension", "desktop", "web"],
+  cli: ["Go CLI with Cobra", "desktop", "data"],
+  bot: ["Discord bot on Cloudflare Workers", "agent", "api"],
+  data: ["DuckDB-Wasm data explorer", "art", "extension"],
+};
+const [topic, ...ids] = topics[data.id] ?? [data.subtitle];
+const title = `${topic} prompt for Claude and Codex`;
+const related = catalog
+  .filter(item => item !== entry)
+  .sort((a, b) => Number(ids.includes(b.data.id)) - Number(ids.includes(a.data.id)))
+  .slice(0, 2);
 const description = `${data.effect} Copy this ${data.stack[0]} prompt for Claude or Codex.`;
 const schema = {
   "@type": "CreativeWork",
@@ -64,6 +85,22 @@ const schema = {
           <pre id="prompt" class="font-mono">{prompt}</pre>
         </section>
       </article>
+      <aside aria-labelledby="related">
+        <h2 class="font-display" id="related">Related spells and cantrips</h2>
+        <ul>
+          {related.map(({ data: other }) => (
+            <li>
+              <a class={`rarity-${other.rarity}`} href={promptLinks(other.id).pageUrl}>
+                <div class="glyph-badge"><SchoolIcon kind={other.icon} /></div>
+                <div>
+                  <strong class="font-display">{other.title} ↗</strong>
+                  <span>{other.subtitle}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </main>
     <script>
       const status = document.querySelector('[role="status"]')!;
@@ -129,6 +166,24 @@ const schema = {
     border-radius: 1rem;
     padding: clamp(1rem, 3vw, 2rem);
   }
+  aside { margin: 3rem 0 1rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    background: var(--r);
+    color: var(--ink);
+    border: 3px solid var(--outline);
+    border-radius: 1rem;
+    box-shadow: 4px 4px var(--outline);
+    padding: 1rem;
+  }
+  li strong { display: block; font-size: 1.25rem; line-height: 1.2; margin-bottom: .25rem; }
+  li span { font-weight: 800; }
+  li a:hover strong, li a:focus-visible strong { text-decoration: underline; }
+  li a:focus-visible { outline: 3px solid var(--on-sky); outline-offset: 5px; }
   @media (max-width: 34rem) {
     header { gap: .8rem; }
     nav { gap: .75rem; }

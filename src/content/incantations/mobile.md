@@ -9,20 +9,20 @@ userLevel: "Practitioner"
 icon: "mobile"
 reagents: ["Node LTS", "Expo account", "A phone or simulator"]
 effect: "A real native app on your phone fast — Expo Go when compatible, a development build when native modules demand it."
-stack: ["Expo SDK 55", "React Native 0.83", "React 19.2", "Expo Router", "TypeScript"]
-summary: "Expo is the fastest practical way to start a serious mobile app in 2026: file-based routing, OTA updates, EAS builds, and a clean path from QR-code prototype to native build."
+stack: ["Expo SDK 58", "React Native 0.88", "React 19.3", "Expo Router", "TypeScript"]
+summary: "Build a working mobile flow with Expo Router, try it on a device, and move to a development build when you need custom native modules."
 ---
 You are building a mobile app for iOS and Android using Expo. Follow these constraints EXACTLY:
 
 # Stack (non-negotiable)
-- Expo SDK 55 as the strict-age default because it installs under `minimumReleaseAge: 4320`. Use SDK 56 only after all required SDK 56 packages have aged past the three-day gate.
+- Start with the stable Expo SDK 58 template on a supported Node LTS. Check the SDK compatibility table and the package release dates before installing.
 - React Native and React versions come from the selected Expo SDK; do not manually chase React Native versions outside Expo's supported matrix.
 - Expo Router (file-based routing) — NOT direct `@react-navigation/*` imports in application code.
 - NativeWind v4 for styling if the app needs Tailwind-style utilities. Otherwise use plain React Native styles or Expo UI primitives when they fit better.
 - TypeScript, strict mode
-- Zustand for global state, TanStack Query for server state
-- expo-sqlite + Drizzle ORM for local persistence
-- Do not build features around Reanimated unless the requested app needs gesture-heavy or complex UI-thread animation. Some Expo templates include Reanimated/worklets as template dependencies; do not use that as a reason to add animation architecture.
+- Zustand for shared client state and TanStack Query for remote data, only where needed
+- expo-sqlite + Drizzle ORM for relational data when local persistence is required
+- Do not build features around Reanimated unless the requested app needs gesture-heavy or complex UI-thread animation. Keep any template dependencies required by Expo Router.
 
 # Supply-chain defaults
 - Use pnpm for JavaScript dependencies.
@@ -38,25 +38,25 @@ You are building a mobile app for iOS and Android using Expo. Follow these const
 
 # Bootstrapping
 1. Create the parent project directory and add the `pnpm-workspace.yaml` above with `<app-name>` set to the app directory you will scaffold.
-2. From that parent directory, run `pnpm create expo-app@latest <app-name> --template default@sdk-55`.
-3. If you want SDK 56, first verify every package in the SDK 56 template is older than the three-day cutoff. If any package is too fresh, use SDK 55 or wait; do not bypass the age gate.
-4. Run `pnpm exec expo install --fix` after dependency changes so Expo aligns package versions to the selected SDK.
-5. Add NativeWind v4 only if the project will use it, following the official Expo Router instructions exactly.
-6. Set up Expo Router with a `(tabs)` group and a stack for modals.
-7. Configure path aliases (`@/` → `./src/`) in both tsconfig and Metro/Babel config as required by the selected template.
+2. Check the release dates for `create-expo-app` and `expo-template-default`. Select a stable SDK 58 template whose dependencies pass the age gate. A baseline is `expo-template-default@58.0.38` with React Native 0.88.2 and React 19.3.0.
+3. From the parent, run `pnpm dlx create-expo-app@<eligible-version> <app-name> --template expo-template-default@<eligible-template-version> --no-install`. Enter the project and run `pnpm install`.
+4. Check alignment with `pnpm exec expo install --check`. Review proposed changes and their release dates before running `pnpm exec expo install --fix --pnpm`.
+5. If using NativeWind, verify compatibility with the selected Expo SDK, React Native and Reanimated versions before adding it.
+6. Keep the template’s Expo Router root. Add tabs for peer destinations and a modal stack only where the workflow needs them.
+7. Map `@/*` to `./src/*` in tsconfig. Expo CLI resolves tsconfig aliases without an extra Babel plugin.
 
 # Quality gates
-- Install quality tooling before feature work: `pnpm add -D oxlint oxfmt vitest typescript`.
-- Add package scripts: `typecheck` = `tsc --noEmit`, `lint` = `expo lint`, `test` = `vitest run`, `test:watch` = `vitest`, `check` = `pnpm run typecheck && pnpm run lint && pnpm run test`.
+- Before feature work, add `eslint`, `eslint-config-expo`, `oxfmt`, `vitest`, `typescript` and `expo-doctor` as dev dependencies. Use Vitest for pure TypeScript logic. Use `jest-expo` and React Native Testing Library for native component tests when needed.
+- Add `typecheck` = `tsc --noEmit`, `lint` = `expo lint`, `fmt:check` = `oxfmt --check`, `test` = `vitest run` and `doctor` = `expo-doctor`. Make `pnpm run check` run typecheck, lint, formatting checks and all configured tests.
 - If raw `tsc --noEmit` fails on generated CSS imports, add a small declaration file for `*.css` and `*.module.css`; do not weaken TypeScript strictness.
-- Keep an Expo health script such as `doctor` = `expo-doctor` when it is reliable in the project layout. In monorepos, verify any Metro config warning points at an actual app-level config before treating it as a blocker.
+- Investigate Expo Doctor warnings in the app workspace before treating monorepo configuration warnings as blockers.
 - Run `pnpm run check`, `pnpm run doctor`, and verify the app in Expo Go when compatible. If the selected SDK/native module set is not Expo Go-compatible, create and run a development build instead.
 
 # Architecture
-- `app/` is routes only. Components live in `src/components/`. Business logic in `src/lib/`.
-- Every screen uses `SafeAreaView` from `react-native-safe-area-context`.
+- Use `src/app/` for routes only. Keep components in `src/components/` and business logic in `src/lib/`.
+- Apply safe-area insets where the navigator does not already account for them. Test a device with a notch and a gesture bar.
 - Add `expo-haptics` for primary actions when tactile feedback improves the flow.
-- Persist Zustand stores to `expo-secure-store` (for auth) or AsyncStorage (everything else).
+- Persist only necessary preferences in AsyncStorage. Keep session tokens in `expo-secure-store` and clear them on sign-out.
 - Forms: `react-hook-form` + `zod`. No exceptions.
 
 # UI conventions
@@ -66,8 +66,8 @@ You are building a mobile app for iOS and Android using Expo. Follow these const
 - Loading states: skeleton screens, never spinners on a blank page.
 
 # Shipping
-- Configure EAS Build (`eas build:configure`) and add a `development`, `preview`, and `production` profile.
-- Set up EAS Update for OTA updates. Default channel = preview.
+- Prepare development, preview and production profiles in `eas.json`. Link a remote EAS project or trigger a hosted build only when authorized.
+- If OTA updates are needed, isolate preview and production channels and configure a runtime version policy so updates reach compatible native binaries.
 - Add app icons + splash via `expo-splash-screen` and a single 1024x1024 source.
 - If the app needs an API, webhook, auth callback, image endpoint, or background job, default to Cloudflare Workers with D1/KV/R2/Queues as appropriate unless the user asks for another backend.
 

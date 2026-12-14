@@ -19,6 +19,6 @@ Before installing, list the project under packages in the parent pnpm-workspace.
 
 - Accept CSV, JSON and Parquet via drag and drop or a file picker. Show inferred types, row counts, missing values and a paginated preview. Explain parse errors in plain English.
 - Suggest charts based on column types. Let me filter rows, edit the SQL behind a chart and export the result as SVG.
-- Run queries in a Web Worker. Bundle all assets locally, block outbound network requests during analysis and keep files in memory. Add a “Clear data” button that releases the loaded files.
+- Run queries in a Web Worker. Bundle the worker, Wasm and any required JSON and Parquet extensions locally. Preload them before accepting files, disable remote extension downloads and block outbound requests during analysis. Keep files in memory. Add a “Clear data” button that releases the loaded files.
 
-Before feature work, add a check script for type checks, lint, format checks and Vitest. Test a fixture of each format, verify a filtered total and check that analysis works offline after loading. Run pnpm check and pnpm build. Show me how to run it and reproduce the sample result.
+Before feature work, add a check script for type checks, lint, format checks and Vitest. Test a fixture of each format, verify a filtered total and import all three formats after disconnecting the network on first load. Run pnpm check and pnpm build. Show me how to run it and reproduce the sample result.

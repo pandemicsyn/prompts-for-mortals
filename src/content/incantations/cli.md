@@ -7,7 +7,7 @@ rarity: "rare"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "cli"
-reagents: ["Go 1.26+", "A terminal you love"]
+reagents: ["Go 1.27+", "A terminal you love"]
 effect: "A fast, cross-platform Go CLI with subcommands, useful help, typed config, and release binaries."
 stack: ["Go", "Cobra", "Viper", "Lip Gloss", "goreleaser"]
 summary: "Go gives you boring-good binaries. Cobra gives the command surface structure. Ship a real tool instead of a pile of shell scripts."
@@ -15,7 +15,7 @@ summary: "Go gives you boring-good binaries. Cobra gives the command surface str
 You are building a command-line tool. Follow these constraints EXACTLY:
 
 # Stack (non-negotiable)
-- Go 1.26+ with modules — NOT Node, NOT Python, NOT shell scripts.
+- Go 1.27+ with modules and the latest stable patch for the selected Go release.
 - Cobra for command routing and help text — NOT hand-rolled flag parsing.
 - Viper only when the CLI has persistent config or env var binding. Do not add it for a one-command utility.
 - Charmbracelet Lip Gloss for styled terminal output when styling helps. Keep plain output for pipes and `--json`.
@@ -23,20 +23,20 @@ You are building a command-line tool. Follow these constraints EXACTLY:
 
 # Supply-chain defaults
 - Use Go modules. Commit `go.mod` and `go.sum`.
-- Pin release tooling with `go install <module>@<version>` in documented setup steps or a `tools.go` file. Do not rely on whatever happens to be globally installed.
+- Pin release tools with `go install <module>@<version>` or track development tools with `go get -tool <module>@<version>` and run them through `go tool`.
 - Run `go mod tidy` after dependency changes and review the diff.
 
 # Bootstrapping
 1. Create the project directory.
 2. `go mod init github.com/<owner>/<repo>`
-3. Add dependencies: `go get github.com/spf13/cobra@latest github.com/charmbracelet/lipgloss@latest`.
+3. Run `go get github.com/spf13/cobra@latest`. If styled output helps, add `go get charm.land/lipgloss/v2@latest`.
 4. If config is required, add `go get github.com/spf13/viper@latest` and keep config loading isolated in `internal/config`.
 5. Create `cmd/<tool>/main.go`, `internal/cmd/root.go`, and one `internal/cmd/<name>.go` file per subcommand.
-6. Add a local build script or Makefile target: `go build -trimpath -ldflags "-s -w -X main.version=$(git describe --tags --always --dirty)" -o dist/<tool> ./cmd/<tool>`.
+6. Build with `go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o dist/<tool> ./cmd/<tool>`. Set VERSION from Git with a dev fallback. In Makefiles, use Make’s variable syntax.
 7. For release setup, choose a goreleaser version, install it with `go install github.com/goreleaser/goreleaser/v2@<version>`, then add `.goreleaser.yaml`.
 
 # Quality gates
-- Add `make check` or `just check` that runs: `gofmt -w .`, `go vet ./...`, `go test ./...`, and `go mod tidy`.
+- Add `make check` to verify that `gofmt -l .` returns no filenames, then run `go vet ./...`, `go test ./...` and `go mod tidy -diff`. Keep rewriting files in separate format and tidy targets.
 - Add `make build` that produces a local binary in `dist/`.
 - Add `make snapshot-help` or an equivalent test that verifies the root command and every subcommand has useful `--help`.
 - Run `make check`, `make build`, and `./dist/<tool> --help` before saying the work is done.
@@ -45,8 +45,8 @@ You are building a command-line tool. Follow these constraints EXACTLY:
 - `cmd/<tool>/main.go` only calls `cmd.Execute(version)`.
 - `internal/cmd/root.go` builds the root Cobra command.
 - Each command lives in `internal/cmd/<name>.go` and calls a pure function in `internal/<domain>/`.
-- Config lives in `~/.config/<toolname>/config.yaml` only when the tool needs it. Validate into typed structs before use.
-- Cache anything network-fetched in `~/.cache/<toolname>/`. Respect `--no-cache`.
+- Use `os.UserConfigDir()` for optional configuration and validate the loaded values into typed structs.
+- Use `os.UserCacheDir()` for cacheable public responses. Respect `--no-cache` and avoid persisting credentials or private data.
 
 # Output conventions
 - A consistent output helper: `out.Info`, `out.Warn`, `out.Error`, `out.Success`.
@@ -58,13 +58,13 @@ You are building a command-line tool. Follow these constraints EXACTLY:
 # Quality
 - Every command has `--help` with examples through Cobra's `Example` field or long description.
 - Exit codes: 0 success, 1 user error, 2 system error. Always.
-- A `--verbose` flag that pipes through to a single debug helper.
+- Send verbose output, progress and errors to stderr so stdout remains machine-readable. Test piped JSON output and command exit codes.
 
 # Distribution
 - GitHub Actions matrix builds for darwin-arm64, darwin-amd64, linux-amd64, linux-arm64, windows-amd64.
 - Release with goreleaser and attach binaries plus checksums to GitHub Releases.
 - Optional Homebrew tap for macOS/Linux install.
-- A one-liner install script only if you host and checksum-verify release artifacts: `curl -fsSL https://your.site/install.sh | sh`.
+- For a hosted installer, publish checksums and document how to verify downloads before running them.
 - If the CLI needs an update manifest, docs site, telemetry intake, license check, sync API, or hosted install script, default to Cloudflare Workers. Use R2 for downloadable artifacts and Pages only when the hosted surface is static-only.
 
 # First ask me what to build
