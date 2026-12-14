@@ -19,7 +19,7 @@ const topics: Record<string, [string, string, string]> = {
   art: ["p5.js generative art", "game", "data"],
   agent: ["Cloudflare AI agent", "bot", "api"],
   api: ["Hono API on Cloudflare Workers", "web", "sandbox"],
-  sandbox: ["Beachside sandbox setup", "cli", "web"],
+  sandbox: ["Sandbox setup with the Beachside CLI", "cli", "web"],
   mobile: ["Expo React Native app", "desktop", "api"],
   desktop: ["Tauri desktop app", "cli", "mobile"],
   extension: ["WXT browser extension", "desktop", "web"],
@@ -82,9 +82,9 @@ const schema = {
             <button hidden class="btn-fat lime" data-copy="prompt">Copy prompt</button>
             <button hidden class="btn-fat" data-copy="link" data-path={pageUrl}>Copy link</button>
             <a class="btn-pill" href={markdownUrl}>Markdown ↗</a>
-            {sandbox && <button hidden class="btn-pill" data-copy="sandbox" data-guide={sandbox}>Copy with Beachside</button>}
+            {sandbox && <button hidden class="btn-pill" data-copy="sandbox" data-guide={sandbox}>Copy with Beachside CLI</button>}
           </nav>
-          {sandbox && <p class="sandbox-note">Want an isolated build? <strong>Copy with Beachside</strong> includes <a href="/prompts/sandbox/">sandbox instructions</a> for your agent. Nothing runs when you copy.</p>}
+          {sandbox && <p class="sandbox-note">Your provider hosts the sandbox. This option adds <a href="/prompts/sandbox/">Beachside CLI instructions</a> for your agent. Copying creates no resources.</p>}
           {data.id === "sandbox" && <p class="sandbox-note"><a href="https://beachside.run/setup.md">Setup guide</a> · <a href="https://beachside.run/docs/agents/skills/">Beachside agent skills</a></p>}
           <p role="status" aria-live="polite"></p>
           <h2 class="font-display">Prompt for Claude or Codex</h2>
@@ -121,7 +121,7 @@ const schema = {
             const guide = button.dataset.guide;
             const text = prompt.textContent!;
             await navigator.clipboard.writeText(link ? url : guide ? withBeachside(text, guide) : text);
-            status.textContent = link ? "Link copied!" : guide ? "Prompt copied with Beachside instructions!" : "Prompt copied!";
+            status.textContent = link ? "Link copied!" : guide ? "Beachside CLI instructions included!" : "Prompt copied!";
           } catch {
             status.textContent = link ? "Copy the URL from your address bar." : "Select the prompt below to copy it manually.";
           }

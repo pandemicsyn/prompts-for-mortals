@@ -448,14 +448,14 @@ function Modal({ spell, onClose, sandbox }) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <h4 className="font-display section-title text-xl"><span className="text-gold" aria-hidden="true">✦</span> The Incantation</h4>
               {sandbox && supportsBeachside(spell.id) && <button type="button" className="btn-pill" onClick={() => copy(true)}>
-                {copied === "sandbox" ? "Copied with Beachside!" : "Copy with Beachside"}
+                {copied === "sandbox" ? "CLI instructions copied!" : "Copy with Beachside CLI"}
               </button>}
               <button onClick={() => copy()} className={`btn-fat ${copied === "prompt" ? "lime" : ""}`} type="button" aria-describedby="copy-status">
                 {copyError ? "Copy failed" : copied === "prompt" ? "Inscribed" : "Copy Scroll"}
               </button>
             </div>
             <p id="copy-status" className="sr-only" aria-live="polite">
-              {copyError ? "Copy failed. Select the prompt text and copy it manually." : copied === "sandbox" ? "Prompt copied with Beachside instructions." : copied ? "Prompt copied." : ""}
+              {copyError ? "Copy failed. Select the prompt text and copy it manually." : copied === "sandbox" ? "Prompt copied with Beachside CLI instructions." : copied ? "Prompt copied." : ""}
             </p>
             <pre className="incantation-block max-h-[420px] overflow-y-auto p-5 md:p-6">{spell.prompt}</pre>
           </div>
@@ -463,7 +463,7 @@ function Modal({ spell, onClose, sandbox }) {
           <div className="chunky-sm cast-note p-5">
             <h4 className="font-display section-title mb-2.5 text-xl"><span className="text-pink" aria-hidden="true">♥</span> How to Cast</h4>
             <ol className="font-body modal-list list-decimal space-y-1.5 pl-5">
-              <li>Press <strong>Copy Scroll</strong> above.{sandbox && supportsBeachside(spell.id) && <> Or choose <strong>Copy with Beachside</strong> to include <a className="underline" href="/prompts/sandbox/">sandbox instructions</a>.</>}</li>
+              <li>Press <strong>Copy Scroll</strong> above.{sandbox && supportsBeachside(spell.id) && <> Or choose <strong>Copy with Beachside CLI</strong> to include instructions for managing a <a className="underline" href="/prompts/sandbox/">sandbox hosted by your provider</a>.</>}</li>
               <li>Open Claude or Codex.</li>
               <li>Paste the incantation and describe what you want to build.</li>
               <li>Run it, then review the proposed work before approving changes.</li>
@@ -498,7 +498,7 @@ function Footer() {
           Compiled with reverence at <strong>promptsformortals.com</strong>.
           <br />Read the scroll, describe your idea, then review what your assistant changes.
         </p>
-        <p className="mt-5">Need somewhere to cast your spells? <a className="font-black underline" href="/prompts/sandbox/">Try a sandbox</a> with <a className="font-black underline" href="https://beachside.run/">Beachside</a>.</p>
+        <p className="mt-5">Already use a sandbox provider? <a className="font-black underline" href="/prompts/sandbox/">Manage your sandbox</a> with the <a className="font-black underline" href="https://beachside.run/">Beachside CLI</a>.</p>
         <p className="caption mt-6">Made for the normal folk, that just want to vibe.</p>
       </div>
     </footer>

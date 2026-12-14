@@ -18,7 +18,7 @@ Choose by the primary user action. Use the matrix stack together with the matchi
 | `agent` | The Clockwork Golem | AI agent, tool calls, scheduled tasks | Cloudflare Agents SDK, Workers AI, Durable Objects, TypeScript | Cloudflare Workers |
 | `art` | The Living Canvas | generative art, seeded animation, interactive canvas | p5.js, WebGL, Vite, TypeScript | Local browser |
 | `data` | The Scrying Glass | local data explorer, SQL, CSV, JSON, Parquet | DuckDB-Wasm, Observable Plot, React, Vite, TypeScript | Local browser |
-| `sandbox` | The Pocket Dimension | Beachside, temporary remote workspace, isolated build | Beachside CLI, Git, Remote sandboxes | Configured sandbox provider |
+| `sandbox` | The Pocket Dimension | Beachside, temporary remote workspace, isolated build | Beachside CLI, Git, Remote sandboxes | User’s own sandbox provider |
 
 ## Shared Defaults
 
@@ -127,7 +127,7 @@ Keep each cantrip focused on one experience. Use Vitest for new JS projects. In 
 ### `sandbox`
 
 - For shell access use `beachside-cli`. Run `beachside skill` on the host for version-matched commands. See [agent skills](https://beachside.run/docs/agents/skills.md), [setup](https://beachside.run/setup.md) and the [docs index](https://beachside.run/llms.txt). The separate `beachside` SDK skill is for writing integrations.
-- Check `beachside doctor --json` and `beachside providers --json`. Confirm costs and lifetime before provisioning. Exclude secrets from uploads, use the lockfile, run the requested checks, and ask before public exposure.
+- Check `beachside doctor --json` and `beachside providers --json`. Identify the user’s configured host (for example, boxd or Freestyle). If none is configured, ask which provider they use. Confirm provider costs and lifetime before provisioning. Exclude secrets from uploads, use the lockfile, run the requested checks, and ask before public exposure.
 - Report the sandbox ID, expiry, how to reconnect and how to remove it. Check state before retrying. Verify removal unless the user requested continued access.
 
 ## Ambiguity Rules

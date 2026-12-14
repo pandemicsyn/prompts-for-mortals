@@ -15,9 +15,9 @@ Read the starter matrix in [references/incantations.md](references/incantations.
 
 Ask for the project goal if missing. Ask follow-ups only when the answer materially changes the implementation. When a user leaves a creative choice open, pick a concrete example and proceed.
 
-## Optional Beachside sandbox
+## Optional sandbox management with the Beachside CLI
 
-Only use Beachside when requested. For an existing project, choose `sandbox`. For a new build in Beachside, keep the project starter and apply the [sandbox instructions](references/incantations.md#sandbox) as its execution environment. First read `beachside skill` on the host. If unavailable, consult [setup.md](https://beachside.run/setup.md) and ask before installing. Keep these discovery steps in any handoff to another agent.
+Use the Beachside CLI only when requested. The user’s own provider, such as boxd or Freestyle, hosts the sandbox. Name that provider when discussing resources and costs. For an existing project, choose `sandbox`. For a new build using the CLI, keep the project starter and apply the [sandbox instructions](references/incantations.md#sandbox) as its execution environment. First read `beachside skill` on the host. If unavailable, consult [setup.md](https://beachside.run/setup.md) and ask before installing. Keep these discovery steps in any handoff to another agent.
 
 ## Build the first working feature
 
