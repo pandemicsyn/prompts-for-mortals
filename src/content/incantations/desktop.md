@@ -7,6 +7,8 @@ rarity: "epic"
 difficulty: 3
 userLevel: "Practitioner"
 icon: "desktop"
+topics: ["Desktop apps", "Native"]
+aliases: ["macos", "windows", "linux", "mac", "tray"]
 reagents: ["Rust toolchain", "Node LTS", "pnpm", "Platform build tools"]
 effect: "An installable desktop app with a React window, typed Rust commands, and a path to signed releases."
 stack: ["Tauri 2", "React", "Vite", "TypeScript", "Tailwind"]

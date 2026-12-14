@@ -7,6 +7,8 @@ rarity: "common"
 difficulty: 1
 userLevel: "First Year"
 icon: "static"
+topics: ["Websites", "Blogs"]
+aliases: ["web site", "landing page", "landing", "portfolio", "docs", "documentation", "marketing", "static site"]
 reagents: ["Node 24 LTS", "Markdown"]
 effect: "A statically-generated site with MDX, RSS, sitemap, Cloudflare deployment, and a strong Lighthouse baseline."
 stack: ["Astro", "Tailwind", "MDX", "Astro Content"]

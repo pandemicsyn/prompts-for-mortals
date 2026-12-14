@@ -15,7 +15,7 @@ Read the starter matrix in [references/incantations.md](references/incantations.
 
 Ask for the project goal if missing. Ask follow-ups only when the answer materially changes the implementation. When a user leaves a creative choice open, pick a concrete example and proceed.
 
-For music sequencing choose `music`, for rendered React videos choose `video`, and for editable Blender props choose `blender`. Blender uses a community MCP bridge and the open Blender scene. Verify the model in Blender instead of scaffolding a web project.
+For music sequencing choose `music`, for rendered React videos choose `video`, and for editable Blender props choose `blender`. Help beginners install Blender and follow [Blender’s MCP setup guide](https://www.blender.org/lab/mcp-server/) if needed. Verify access to the open scene before modeling. Verify the model in Blender instead of scaffolding a web project.
 
 For Roblox obbies, choose `roblox` and work in Roblox Studio through its built-in MCP server. Use Studio playtests in place of the web build and package setup steps. Keep the place unpublished unless the user authorizes publication.
 

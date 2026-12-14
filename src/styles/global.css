@@ -380,6 +380,9 @@ body {
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 
+/* The labeled Clear button already handles this action. */
+.search-input::-webkit-search-cancel-button { display: none; }
+
 .search-input::placeholder {
   color: oklch(18% 0.09 294 / 0.5);
 }

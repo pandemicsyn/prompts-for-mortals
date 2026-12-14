@@ -41,6 +41,8 @@ Use `kind: "cantrip"` for short, focused builds. Entries default to `spell`. Kee
 - `/prompts/game.md` serves the copyable Markdown body without frontmatter.
 - `/api/incantations/game.json` supplies the catalog quick view.
 
+Use `topics` for short labels shown on cards and `aliases` for alternate search terms people might type.
+
 The collection also powers the [prompt index](https://promptsformortals.com/llms.txt), [full prompt collection](https://promptsformortals.com/llms-full.txt), and [sitemap](https://promptsformortals.com/sitemap.xml). The dev and build commands generate social previews at `/og/<id>.png` from prompt metadata. Restart the dev server after changing preview text.
 
 ## Companion Skill

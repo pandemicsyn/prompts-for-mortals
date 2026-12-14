@@ -7,6 +7,8 @@ rarity: "epic"
 difficulty: 3
 userLevel: "Practitioner"
 icon: "mobile"
+topics: ["Mobile apps", "iOS & Android"]
+aliases: ["phone", "iphone", "tablet", "native app"]
 reagents: ["Node LTS", "Expo account", "A phone or simulator"]
 effect: "A real native app on your phone fast — Expo Go when compatible, a development build when native modules demand it."
 stack: ["Expo SDK 58", "React Native 0.88", "React 19.3", "Expo Router", "TypeScript"]

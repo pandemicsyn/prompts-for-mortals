@@ -7,6 +7,8 @@ rarity: "rare"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "extension"
+topics: ["Browser", "Extensions"]
+aliases: ["plugin", "add-on", "addon", "chrome", "firefox", "edge"]
 reagents: ["Node LTS", "Chrome or Firefox"]
 effect: "A browser extension with a focused popup, scoped content scripts, and persistent options for your target browsers."
 stack: ["WXT", "React", "TypeScript", "Tailwind"]

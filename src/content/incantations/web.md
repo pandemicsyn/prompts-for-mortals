@@ -7,6 +7,8 @@ rarity: "legendary"
 difficulty: 4
 userLevel: "Practitioner"
 icon: "web"
+topics: ["Web apps", "SaaS"]
+aliases: ["fullstack", "dashboard", "website", "login", "subscriptions", "database", "payments"]
 reagents: ["Node 24 LTS", "D1 or PlanetScale", "Stripe & Resend keys"]
 effect: "A production-grade TanStack Start app: auth, database, billing, transactional email, deployed on Cloudflare Workers."
 stack: ["TanStack Start", "Cloudflare Workers", "Drizzle", "Better Auth", "Stripe", "Resend"]

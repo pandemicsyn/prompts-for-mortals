@@ -7,6 +7,8 @@ rarity: "rare"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "cli"
+topics: ["Terminal", "CLI tools"]
+aliases: ["command line", "command", "commandline", "golang", "shell", "utility"]
 reagents: ["Go 1.27+", "A terminal you love"]
 effect: "A fast, cross-platform Go CLI with subcommands, useful help, typed config, and release binaries."
 stack: ["Go", "Cobra", "Viper", "Lip Gloss", "goreleaser"]

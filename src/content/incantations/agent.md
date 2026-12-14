@@ -8,6 +8,8 @@ rarity: "epic"
 difficulty: 4
 userLevel: "Practitioner"
 icon: "agent"
+topics: ["AI", "Automation"]
+aliases: ["artificial intelligence", "intelligence", "assistant", "scheduled tasks", "tools", "agents"]
 reagents: ["Cloudflare account", "pnpm", "A task to automate"]
 effect: "A persistent AI agent with typed tools, an activity log, and a stop button."
 stack: ["Cloudflare Agents SDK", "Workers AI", "Durable Objects", "TypeScript"]

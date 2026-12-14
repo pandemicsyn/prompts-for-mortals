@@ -8,6 +8,8 @@ rarity: "rare"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "sandbox"
+topics: ["Dev tools", "Sandboxes"]
+aliases: ["cloud", "workspace", "remote development", "isolation", "boxd", "freestyle"]
 reagents: ["A project or build idea", "Your own sandbox provider account"]
 effect: "A tested build in a temporary workspace hosted by your sandbox provider, with commands to reconnect and clean up."
 stack: ["Beachside CLI", "Git", "Remote sandboxes"]

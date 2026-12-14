@@ -14,6 +14,8 @@ const incantations = defineCollection({
     difficulty: z.number().int().min(1).max(5),
     userLevel: z.enum(["First Year", "Apprentice", "Practitioner"]),
     icon: z.enum(["desktop", "mobile", "web", "cli", "extension", "bot", "static", "api", "game", "roblox", "music", "video", "blender", "agent", "art", "data", "sandbox"]),
+    topics: z.array(z.string().min(1)).min(1),
+    aliases: z.array(z.string().min(1)).default([]),
     reagents: z.array(z.string()).min(1),
     effect: z.string(),
     stack: z.array(z.string()).min(1),

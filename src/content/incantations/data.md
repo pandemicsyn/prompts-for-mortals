@@ -8,6 +8,8 @@ rarity: "rare"
 difficulty: 3
 userLevel: "Practitioner"
 icon: "data"
+topics: ["Data", "Charts"]
+aliases: ["visualization", "analytics", "analysis", "dashboard", "spreadsheet", "csv", "json", "parquet", "offline"]
 reagents: ["Node LTS", "pnpm", "A CSV, JSON or Parquet file"]
 effect: "A private browser workspace for filtering files, running SQL, and exporting charts."
 stack: ["DuckDB-Wasm", "Observable Plot", "React", "Vite", "TypeScript"]

@@ -8,6 +8,8 @@ rarity: "common"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "art"
+topics: ["Art", "Graphics"]
+aliases: ["creative coding", "visuals", "p5js", "animation", "drawing"]
 reagents: ["Node LTS", "pnpm", "A color or mood"]
 effect: "An interactive artwork you can remix, recreate from a link, and save as a high-resolution PNG."
 stack: ["p5.js", "WebGL", "Vite", "TypeScript"]

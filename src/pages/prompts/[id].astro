@@ -46,7 +46,7 @@ const schema = {
   description,
   url: new URL(pageUrl, Astro.site),
   image: new URL(`/og/${data.id}.png`, Astro.site),
-  keywords: data.stack,
+  keywords: [...data.topics, ...data.stack],
   inLanguage: "en",
   encoding: {
     "@type": "MediaObject",

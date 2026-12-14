@@ -8,6 +8,8 @@ rarity: "rare"
 difficulty: 3
 userLevel: "Practitioner"
 icon: "game"
+topics: ["Games", "Browser"]
+aliases: ["gaming", "arcade", "3D", "web game", "threejs", "video game", "video games"]
 reagents: ["Node LTS", "pnpm", "A phone for playtesting"]
 effect: "A playable 3D arcade game with touch controls, sound effects, a high score, and instant retries."
 stack: ["Three.js", "Vite", "TypeScript", "Rapier", "Howler.js"]

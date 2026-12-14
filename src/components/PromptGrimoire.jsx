@@ -1,3 +1,4 @@
+import { matchesPrompt, searchTerms } from "../search";
 import { supportsBeachside, withBeachside } from "../beachside";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -211,7 +212,7 @@ function FilterBar({ kind, setKind, rarity, setRarity, query, setQuery, resultCo
             aria-label="Search prompts"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search the tome..."
+            placeholder="Search games, music, tools…"
           />
           {query && (
             <button className="search-clear" type="button" onClick={() => setQuery("")} aria-label="Clear search">
@@ -269,7 +270,7 @@ function SpellCard({ spell, onOpen, onCopy, copied, copyFailed, loadingAction })
             <a href={spell.pageUrl}>{spell.title}</a>
           </h3>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="card-school font-body text-sm leading-tight">{KIND_LABEL[spell.kind]} · {spell.school}</span>
+            <span className="card-school font-body text-sm leading-tight">{KIND_LABEL[spell.kind]} · {spell.topics.join(" · ")}</span>
             <span className="rarity-sticker"><span className="dot" aria-hidden="true" />{RARITY_LABEL[spell.rarity]}</span>
           </div>
         </div>
@@ -679,18 +680,8 @@ export default function PromptGrimoire({ incantations = [], sandbox }) {
     let arr = incantations;
     if (kind !== "all") arr = arr.filter(spell => spell.kind === kind);
     if (rarity !== "all") arr = arr.filter(spell => spell.rarity === rarity);
-    const q = query.trim().toLowerCase();
-    if (q) {
-      arr = arr.filter(spell =>
-        `${spell.kind}s`.includes(q) ||
-        spell.title.toLowerCase().includes(q) ||
-        spell.subtitle.toLowerCase().includes(q) ||
-        spell.summary.toLowerCase().includes(q) ||
-        spell.stack.some(tag => tag.toLowerCase().includes(q)) ||
-        spell.school.toLowerCase().includes(q)
-      );
-    }
-    return arr;
+    const terms = searchTerms(query);
+    return terms.length ? arr.filter(spell => matchesPrompt(spell, terms)) : arr;
   }, [incantations, kind, rarity, query]);
 
   const toggleTheme = () => setTheme(current => current === "dark" ? "light" : "dark");

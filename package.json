@@ -9,7 +9,7 @@
     "build": "node scripts/social-previews.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "deploy": "pnpm run build && wrangler deploy",
-    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && node scripts/check-search.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",

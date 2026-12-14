@@ -7,6 +7,8 @@ rarity: "rare"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "bot"
+topics: ["Discord", "Bots"]
+aliases: ["chatbot", "slash command", "automation", "serverless"]
 reagents: ["Cloudflare account", "Discord developer app"]
 effect: "A serverless bot that responds to slash commands and runs efficiently on the edge."
 stack: ["discord-interactions", "Cloudflare Workers", "Hono", "D1"]

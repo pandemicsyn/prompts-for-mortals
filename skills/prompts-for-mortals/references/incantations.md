@@ -18,7 +18,7 @@ Choose by the primary user action. Use the matrix stack together with the matchi
 | `roblox` | The Skybound Steps | Roblox obby, obstacle course, Roblox platformer | Roblox Studio, Luau, Studio MCP | Local Studio playtest |
 | `music` | The Arcane Orchestra | drum machine, beat maker, step sequencer | Tone.js, Web Audio, Vite, TypeScript | Local browser |
 | `video` | The Moving Picture | rendered video, title sequence, motion graphics | Remotion, React, TypeScript | Local MP4 and poster PNG |
-| `blender` | The Sculptor | Blender MCP, prop modeling, GLB export | Blender, MCP for Blender, Python, glTF | Local Blender scene and GLB |
+| `blender` | The Sculptor | Blender MCP, prop modeling, GLB export | Blender, Blender MCP, Python, glTF | Local Blender scene and GLB |
 | `agent` | The Clockwork Golem | AI agent, tool calls, scheduled tasks | Cloudflare Agents SDK, Workers AI, Durable Objects, TypeScript | Cloudflare Workers |
 | `art` | The Living Canvas | generative art, seeded animation, interactive canvas | p5.js, WebGL, Vite, TypeScript | Local browser |
 | `data` | The Scrying Glass | local data explorer, SQL, CSV, JSON, Parquet | DuckDB-Wasm, Observable Plot, React, Vite, TypeScript | Local browser |
@@ -106,7 +106,7 @@ Choose by the primary user action. Use the matrix stack together with the matchi
 
 ## Cantrip Defaults
 
-Keep each cantrip focused on one experience. Use Vitest for new JS projects. In a sandbox, use the existing project’s checks.
+Keep each cantrip focused on one experience. For music and video, check Node and pnpm first, guide beginners through any missing setup with consent and verify versions. Use Vitest for new JS projects. In a sandbox, use the existing project’s checks.
 
 ### `game`
 
@@ -131,7 +131,8 @@ Keep each cantrip focused on one experience. Use Vitest for new JS projects. In 
 
 ### `blender`
 
-- Read the [community MCP for Blender setup guide](https://github.com/ahujasid/mcp-for-blender). Ask before installing. Inspect the active scene, isolate new work in a named collection and preserve the original file.
+- Check the OS, agent app and [Blender’s current MCP requirements](https://www.blender.org/lab/mcp-server/). Help beginners [install a compatible Blender release](https://www.blender.org/download/), open a General scene and save it. Ask before installs and settings changes. Give manual steps one at a time.
+- Explain that generated code can access files. Recommend a VM or system without sensitive data. Follow Blender’s linked MCP setup instructions for that client. Provide restart and resume guidance. Verify the connection by listing scene objects before editing. Preserve the original file and isolate new work in a named collection.
 - Block out one editable prop, inspect several views and refine its geometry. Check scale, pivot and normals. Save a new .blend, render a PNG and reimport the prop-only GLB separately to verify materials and orientation.
 
 ### `agent`

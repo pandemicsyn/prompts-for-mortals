@@ -7,6 +7,8 @@ rarity: "epic"
 difficulty: 3
 userLevel: "Practitioner"
 icon: "api"
+topics: ["Backend", "APIs"]
+aliases: ["back end", "REST", "serverless", "database", "webhook", "server"]
 reagents: ["Node 24 LTS", "Cloudflare account"]
 effect: "A typed, validated, rate-limited HTTP API deployed worldwide on the edge with a practical free-tier path."
 stack: ["Hono", "Cloudflare Workers", "Drizzle", "D1 or PlanetScale", "Zod"]

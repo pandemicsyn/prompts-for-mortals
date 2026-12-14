@@ -8,6 +8,8 @@ rarity: "common"
 difficulty: 2
 userLevel: "Apprentice"
 icon: "roblox"
+topics: ["Games", "Platformer"]
+aliases: ["gaming", "obstacle course", "obstacles", "3D", "multiplayer", "video game", "video games", "lua", "obbies"]
 reagents: ["A Roblox account", "Roblox Studio", "An MCP-enabled coding agent"]
 effect: "A playable 15-obstacle platformer with personal checkpoints, quick retries and a finish celebration."
 stack: ["Roblox Studio", "Luau", "Studio MCP"]
