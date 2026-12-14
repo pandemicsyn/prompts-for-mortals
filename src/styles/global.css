@@ -81,7 +81,6 @@ body {
 
 .cartoon-sky {
   position: relative;
-  overflow: hidden;
   background:
     radial-gradient(ellipse 80% 50% at 50% -10%, oklch(84% 0.16 86 / 0.25), transparent 60%),
     radial-gradient(ellipse 60% 40% at 10% 30%, oklch(70% 0.20 310 / 0.35), transparent 60%),

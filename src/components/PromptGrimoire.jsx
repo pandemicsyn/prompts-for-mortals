@@ -690,7 +690,7 @@ export default function PromptGrimoire({ incantations = [], sandbox }) {
   const toggleTheme = () => setTheme(current => current === "dark" ? "light" : "dark");
 
   return (
-    <div className="cartoon-sky min-h-screen">
+    <div className="cartoon-sky min-h-screen overflow-hidden">
       <nav className="site-nav relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 pt-6">
         <div className="flex items-center gap-2">
           <Sparkle size={22} className="sparkle-gold" />
