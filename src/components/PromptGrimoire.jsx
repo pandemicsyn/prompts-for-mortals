@@ -165,9 +165,9 @@ function Hero({ theme }) {
         <span className="lo2 block text-[16vw] md:text-[10rem] lg:text-[12rem]">Mortals</span>
       </h1>
 
-      <p className="font-body relative z-10 mx-auto mt-10 max-w-2xl text-lg leading-relaxed md:text-xl">
-        A grimoire of coding prompts for <strong className="text-mint">Claude</strong> and{" "}
-        <strong className="text-gold">Codex</strong>. Pick a spell for a full project setup or a cantrip for a quick build.
+      <p className="font-body relative z-10 mx-auto mt-10 max-w-2xl text-balance text-lg leading-relaxed md:text-xl">
+        Opinionated spells and cantrips for mere mortals using <strong className="text-mint">Claude</strong> and{" "}
+        <strong className="text-gold">Codex</strong> coding agents.
       </p>
 
       <div className="relative z-10 mt-8 flex items-center justify-center gap-3">
