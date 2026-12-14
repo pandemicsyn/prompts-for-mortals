@@ -1,6 +1,10 @@
-# prompts-for-mortals
+[![Prompts for Mere Mortals — a wizard cat conjuring code from a spellbook](.github/assets/cover.jpg)](https://promptsformortals.com/)
 
-Prompts for Mere Mortals is an Astro site that packages the supplied grimoire design as an interactive prompt catalog.
+# Prompts for Mere Mortals
+
+[Browse the grimoire](https://promptsformortals.com/) for coding prompts you can copy into Claude or Codex. Each one picks a stack, sets constraints, and tells your agent how to test what it builds.
+
+Try a **spell** to [start a blog with Astro](https://promptsformortals.com/prompts/static/) or [build a full-stack app](https://promptsformortals.com/prompts/web/). For a smaller project, cast a **cantrip** to [make a Three.js game](https://promptsformortals.com/prompts/game/) or [paint with p5.js](https://promptsformortals.com/prompts/art/).
 
 ## Development
 
