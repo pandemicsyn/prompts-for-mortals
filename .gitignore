@@ -7,3 +7,6 @@ dist/
 .env
 .env.*
 Prompts For Mere Mortals-2/
+
+# Generated social previews
+/public/og/

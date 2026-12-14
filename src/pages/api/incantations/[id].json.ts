@@ -1,8 +1,8 @@
-import { getCollection } from "astro:content";
+import { findPrompt } from "../../../catalog";
 
 export async function GET({ params }: { params: { id?: string } }) {
   const id = params.id;
-  const entry = (await getCollection("incantations")).find(item => item.data.id === id);
+  const entry = await findPrompt(id);
 
   if (!entry) {
     return new Response(JSON.stringify({ error: "Prompt not found" }), {

@@ -197,17 +197,8 @@ body {
 .text-plum { color: var(--plum); }
 .text-tangerine { color: var(--tangerine); }
 
-.hero-link {
-  font-weight: 900;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 58%, transparent);
-  text-decoration-thickness: 0.12em;
-  text-underline-offset: 0.16em;
-}
-
-.hero-link:hover,
-.hero-link:focus-visible {
-  text-decoration-color: currentColor;
+:root[data-theme="light"] header strong {
+  color: var(--ink);
 }
 
 .sparkle-deco {
@@ -370,7 +361,9 @@ body {
 
 .search-wrap {
   position: relative;
-  width: 100%;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  margin-left: auto;
 }
 
 .search-input {
@@ -473,6 +466,18 @@ body {
 .card-title {
   color: var(--ink);
   overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.card-title a:hover,
+.card-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+
+.card-title a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .glyph-badge {
@@ -610,15 +615,14 @@ body {
 }
 
 .card-copy {
-  flex: 999 1 11rem;
+  flex: 1 1 100%;
 }
 
-.card-link {
+.card-actions .card-link {
   flex: 1 1 auto;
-  min-width: 4.75rem;
 }
 
-.card-link.active {
+.btn-pill.card-link.active {
   background: var(--lime);
   color: var(--ink);
 }
@@ -651,6 +655,7 @@ body {
 }
 
 .spellbook {
+  --focus: var(--ink);
   position: relative;
   overflow: hidden;
   border: 4px solid var(--outline);
@@ -661,6 +666,7 @@ body {
 }
 
 .spellbook-header {
+  overflow-wrap: anywhere;
   position: relative;
   border-bottom: 4px solid var(--outline);
   background: var(--r);
@@ -1063,6 +1069,10 @@ footer strong,
 }
 
 @media (max-width: 767px) {
+  .search-wrap {
+    max-width: none;
+  }
+
   .site-nav {
     align-items: flex-start;
     gap: 1rem;

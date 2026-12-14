@@ -1,4 +1,4 @@
 interface:
   display_name: "Prompts for Mere Mortals"
-  short_description: "Choose and execute opinionated app starters"
-  default_prompt: "Use $prompts-for-mortals to pick the right starter and build my app with strong defaults."
+  short_description: "Pick a spell or cantrip and build a first feature"
+  default_prompt: "Use $prompts-for-mortals to choose a starter for my idea and build one working feature."

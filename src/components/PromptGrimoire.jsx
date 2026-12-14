@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-function SchoolIcon({ kind, className = "w-7 h-7" }) {
+export function SchoolIcon({ kind, className = "w-7 h-7" }) {
   const props = {
     className,
     viewBox: "0 0 24 24",
@@ -13,6 +13,14 @@ function SchoolIcon({ kind, className = "w-7 h-7" }) {
     focusable: "false",
   };
   switch (kind) {
+    case "game":
+      return <svg {...props}><path d="M8 6h8q4 0 5 6l1 5c.6 3-2.5 4-4.5 2L14 15H10l-3.5 4c-2 2-5.1 1-4.5-2l1-5q1-6 5-6Z" /><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" /></svg>;
+    case "agent":
+      return <svg {...props}><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></svg>;
+    case "art":
+      return <svg {...props}><path d="M9 14 19 3q3-1 2 2L10 16M10 16q0 6-8 5c3-2 0-6 5-7q3 0 3 2Z" /></svg>;
+    case "data":
+      return <svg {...props}><circle cx="10" cy="10" r="8" /><path d="M16 16l6 6M7 12v-2M10 12V6M13 12V9" /></svg>;
     case "desktop":
       return <svg {...props}><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>;
     case "mobile":
@@ -77,10 +85,9 @@ function ToggleMoon({ size = 22, className = "", style }) {
 
 const RARITY_ORDER = ["common", "rare", "epic", "legendary"];
 const RARITY_LABEL = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary" };
-const CATALOG_ORDER = ["static", "web", "api", "cli", "mobile", "desktop", "extension", "bot"];
-const CATALOG_RANK = new Map(CATALOG_ORDER.map((id, index) => [id, index]));
+const KIND_LABEL = { spell: "Spell", cantrip: "Cantrip" };
 const REPO_URL = "https://github.com/pandemicsyn/prompts-for-mortals";
-const SKILL_INSTALL_COMMAND = "npx skills add https://github.com/pandemicsyn/prompts-for-mortals/tree/main/skills/prompts-for-mortals";
+const SKILL_INSTALL_COMMAND = "npx skills add pandemicsyn/prompts-for-mortals --skill prompts-for-mortals";
 
 function getSpellHash(spell) {
   return `spell-${spell.id}`;
@@ -146,10 +153,8 @@ function Hero({ theme }) {
       </h1>
 
       <p className="font-body relative z-10 mx-auto mt-10 max-w-2xl text-lg leading-relaxed md:text-xl">
-        A pocket-sized collection of <strong className="text-gold">battle-tested prompts</strong> for{" "}
-        <a className="hero-link text-pink" href="https://kilo.ai" target="_blank" rel="noreferrer">Kilo</a>,{" "}
-        <strong className="text-mint">Codex</strong>, <strong className="text-gold">Claude</strong>, and friends.
-        Pick a school. Copy the scroll. Watch a real app appear.
+        A grimoire of coding prompts for <strong className="text-mint">Claude</strong> and{" "}
+        <strong className="text-gold">Codex</strong>. Pick a spell for a full project setup or a cantrip for a quick build.
       </p>
 
       <div className="relative z-10 mt-8 flex items-center justify-center gap-3">
@@ -159,32 +164,38 @@ function Hero({ theme }) {
   );
 }
 
-function FilterBar({ rarity, setRarity, query, setQuery, resultCount }) {
+function FilterBar({ kind, setKind, rarity, setRarity, query, setQuery, resultCount }) {
   return (
     <div className="mx-auto mb-10 max-w-6xl px-6">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div className="flex flex-wrap gap-3" aria-label="Filter prompts by rarity">
-          <button className={`btn-pill ${rarity === "all" ? "active" : ""}`} type="button" onClick={() => setRarity("all")} aria-pressed={rarity === "all"}>
-            All Spells
-          </button>
-          {RARITY_ORDER.map(r => (
+      <h2 className="sr-only">Spells and Cantrips</h2>
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap gap-3" role="group" aria-label="Filter prompts by type">
+          {["all", "spell", "cantrip"].map(type => (
             <button
-              key={r}
-              className={`btn-pill ${rarity === r ? "active" : ""}`}
+              key={type}
+              className={`btn-pill ${kind === type ? "active" : ""}`}
               type="button"
-              onClick={() => setRarity(r)}
-              aria-pressed={rarity === r}
+              onClick={() => setKind(type)}
+              aria-pressed={kind === type}
             >
-              <span className={`rarity-dot rarity-dot-${r}`} aria-hidden="true" />
-              {RARITY_LABEL[r]}
+              {type === "all" ? "All" : `${KIND_LABEL[type]}s`}
             </button>
           ))}
         </div>
 
-        <label className="search-wrap">
-          <span className="sr-only">Search {resultCount} prompts</span>
+        <select
+          aria-label="Filter prompts by rarity"
+          className="btn-pill"
+          value={rarity}
+          onChange={event => setRarity(event.target.value)}
+        >
+          <option value="all">All rarities</option>
+          {RARITY_ORDER.map(r => <option key={r} value={r}>{RARITY_LABEL[r]}</option>)}
+        </select>
+
+        <div className="search-wrap">
           <input
-            className="search-input w-full md:w-80"
+            className="search-input w-full"
             type="search"
             aria-label="Search prompts"
             value={query}
@@ -196,13 +207,40 @@ function FilterBar({ rarity, setRarity, query, setQuery, resultCount }) {
               Clear
             </button>
           )}
-        </label>
+        </div>
+        <span className="sr-only" role="status">{resultCount} {resultCount === 1 ? "prompt" : "prompts"} found.</span>
       </div>
     </div>
   );
 }
 
-function SpellCard({ spell, onOpen, onCopy, onShareLink, copied, copyFailed, linkCopied, loadingAction }) {
+function ShareButton({ spell }) {
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    if (!status) return;
+    const timer = window.setTimeout(() => setStatus(""), 1800);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  const share = async () => {
+    const ok = await copyPrompt(new URL(spell.pageUrl, window.location.origin).href);
+    setStatus(ok ? "Copied" : "Copy failed");
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      className={`btn-pill compact card-link ${status === "Copied" ? "active" : ""}`}
+      aria-label={status ? `${status} – ${spell.title} link` : `Copy link for ${spell.title}`}
+      aria-live="polite"
+    >
+      {status || "Copy Link"}
+    </button>
+  );
+}
+
+function SpellCard({ spell, onOpen, onCopy, copied, copyFailed, loadingAction }) {
   const titleId = `spell-title-${spell.id}`;
   const isLoading = Boolean(loadingAction);
 
@@ -217,13 +255,13 @@ function SpellCard({ spell, onOpen, onCopy, onShareLink, copied, copyFailed, lin
         </div>
         <div className="min-w-0 flex-1">
           <h3 id={titleId} className="font-display card-title text-[1.35rem] leading-[1.05] md:text-[1.55rem]">
-            {spell.title}
+            <a href={spell.pageUrl}>{spell.title}</a>
           </h3>
-          <div className="card-school font-body mt-1 text-sm leading-tight">
-            {spell.school}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <span className="card-school font-body text-sm leading-tight">{KIND_LABEL[spell.kind]} · {spell.school}</span>
+            <span className="rarity-sticker"><span className="dot" aria-hidden="true" />{RARITY_LABEL[spell.rarity]}</span>
           </div>
         </div>
-        <div className="rarity-sticker"><span className="dot" aria-hidden="true" />{RARITY_LABEL[spell.rarity]}</div>
       </div>
 
       <div className="flex flex-col gap-3.5 p-5 pb-4">
@@ -263,15 +301,7 @@ function SpellCard({ spell, onOpen, onCopy, onShareLink, copied, copyFailed, lin
         >
           {loadingAction === "copy" ? "Loading" : copyFailed ? "Copy Failed" : copied ? "Copied" : "Copy Prompt"}
         </button>
-        <button
-          type="button"
-          onClick={() => onShareLink(spell)}
-          className={`btn-pill compact card-link ${linkCopied ? "active" : ""}`}
-          aria-label={`Copy share link for ${spell.title}`}
-          disabled={isLoading}
-        >
-          {linkCopied ? "Linked" : "Link"}
-        </button>
+        <ShareButton spell={spell} />
         <button
           type="button"
           onClick={() => onOpen(spell)}
@@ -353,7 +383,7 @@ function Modal({ spell, onClose }) {
             </div>
             <div className="min-w-0 flex-1 pr-12">
               <div className="modal-kicker font-body mb-1.5 text-sm">
-                {spell.school} · {RARITY_LABEL[spell.rarity]}
+                {KIND_LABEL[spell.kind]} · {spell.school} · {RARITY_LABEL[spell.rarity]}
               </div>
               <h2 id="spell-dialog-title" className="font-display text-3xl leading-none md:text-4xl">
                 {spell.title}
@@ -365,7 +395,12 @@ function Modal({ spell, onClose }) {
           </div>
         </div>
 
-        <div className="px-6 pb-8 pt-10 md:px-9">
+        <div className="px-6 pb-8 pt-6 md:px-9">
+          <div className="mb-7 flex flex-wrap gap-3">
+            <ShareButton spell={spell} />
+            <a className="btn-pill compact" href={spell.pageUrl}>Full Page</a>
+            <a className="btn-pill compact" href={spell.markdownUrl}>Markdown (.md)</a>
+          </div>
           <div className="mb-7 grid grid-cols-2 gap-3 md:grid-cols-4">
             <StatTile label="Difficulty">
               <span className="diff-dots" aria-label={`Difficulty ${spell.difficulty} out of 5`}>
@@ -423,8 +458,8 @@ function Modal({ spell, onClose }) {
             <h4 className="font-display section-title mb-2.5 text-xl"><span className="text-pink" aria-hidden="true">♥</span> How to Cast</h4>
             <ol className="font-body modal-list list-decimal space-y-1.5 pl-5">
               <li>Press <strong>Copy Scroll</strong> above.</li>
-              <li>Open Kilo, Codex, Claude, or another coding assistant.</li>
-              <li>Paste the incantation. Replace the bracketed <span className="font-mono text-sm">[DESCRIBE...]</span> line with what you actually want.</li>
+              <li>Open Claude or Codex.</li>
+              <li>Paste the incantation and describe what you want to build.</li>
               <li>Run it, then review the proposed work before approving changes.</li>
             </ol>
           </div>
@@ -455,7 +490,7 @@ function Footer() {
         </div>
         <p className="font-body text-base leading-relaxed md:text-lg">
           Compiled with reverence at <strong>promptsformortals.com</strong>.
-          <br />Read the scroll, adjust the bracketed request, then review what your assistant changes.
+          <br />Read the scroll, describe your idea, then review what your assistant changes.
         </p>
         <p className="caption mt-6">Made for the normal folk, that just want to vibe.</p>
       </div>
@@ -471,7 +506,7 @@ function SkillCallout() {
           <p className="caption mb-2">Companion Skill</p>
           <h2 id="skill-title" className="font-display text-2xl leading-tight md:text-3xl">Install the Companion Skill</h2>
           <p className="font-body mt-3 max-w-3xl text-base leading-relaxed md:text-lg">
-            Use the same starter defaults inside your coding agent. Install the skill directly from this repo, then ask for <strong>$prompts-for-mortals</strong> when you want a new app scaffold.
+            Run this command, then ask your coding agent to use <strong>$prompts-for-mortals</strong> to start a project.
           </p>
         </div>
         <code className="skill-command">{SKILL_INSTALL_COMMAND}</code>
@@ -484,12 +519,12 @@ function SkillCallout() {
  * @param {{ incantations?: Array<Record<string, any>> }} props
  */
 export default function PromptGrimoire({ incantations = [] }) {
+  const [kind, setKind] = useState("all");
   const [rarity, setRarity] = useState("all");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
   const [copyFailedId, setCopyFailedId] = useState(null);
-  const [linkCopiedId, setLinkCopiedId] = useState(null);
   const [loadingId, setLoadingId] = useState(null);
   const [loadingAction, setLoadingAction] = useState(null);
   const [catalogStatus, setCatalogStatus] = useState("");
@@ -597,18 +632,6 @@ export default function PromptGrimoire({ incantations = [] }) {
     };
   }, [handleOpen, incantations]);
 
-  const handleShareLink = async (spell) => {
-    const url = new URL(window.location.href);
-    url.hash = getSpellHash(spell);
-    const ok = await copyPrompt(url.toString());
-    setLinkCopiedId(ok ? spell.id : null);
-    setCatalogStatus(ok ? `Copied share link for ${spell.title}.` : `Could not copy link for ${spell.title}.`);
-    window.setTimeout(() => {
-      setLinkCopiedId(null);
-      setCatalogStatus("");
-    }, 1800);
-  };
-
   const handleCopy = async (spell) => {
     setLoadingId(spell.id);
     setLoadingAction("copy");
@@ -639,10 +662,12 @@ export default function PromptGrimoire({ incantations = [] }) {
 
   const filtered = useMemo(() => {
     let arr = incantations;
+    if (kind !== "all") arr = arr.filter(spell => spell.kind === kind);
     if (rarity !== "all") arr = arr.filter(spell => spell.rarity === rarity);
     const q = query.trim().toLowerCase();
     if (q) {
       arr = arr.filter(spell =>
+        `${spell.kind}s`.includes(q) ||
         spell.title.toLowerCase().includes(q) ||
         spell.subtitle.toLowerCase().includes(q) ||
         spell.summary.toLowerCase().includes(q) ||
@@ -650,12 +675,8 @@ export default function PromptGrimoire({ incantations = [] }) {
         spell.school.toLowerCase().includes(q)
       );
     }
-    return arr.slice().sort((a, b) =>
-      (CATALOG_RANK.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (CATALOG_RANK.get(b.id) ?? Number.MAX_SAFE_INTEGER) ||
-      RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity) ||
-      a.difficulty - b.difficulty
-    );
-  }, [incantations, rarity, query]);
+    return arr;
+  }, [incantations, kind, rarity, query]);
 
   const toggleTheme = () => setTheme(current => current === "dark" ? "light" : "dark");
 
@@ -689,7 +710,7 @@ export default function PromptGrimoire({ incantations = [] }) {
       <main id="tome" className="relative z-10 pb-20">
         <p className="sr-only" aria-live="polite" aria-atomic="true">{catalogStatus}</p>
 
-        <FilterBar rarity={rarity} setRarity={setRarity} query={query} setQuery={setQuery} resultCount={filtered.length} />
+        <FilterBar kind={kind} setKind={setKind} rarity={rarity} setRarity={setRarity} query={query} setQuery={setQuery} resultCount={filtered.length} />
 
         <div className="mx-auto max-w-6xl px-6">
           <div className="spell-catalog">
@@ -699,10 +720,8 @@ export default function PromptGrimoire({ incantations = [] }) {
                 spell={spell}
                 onOpen={handleOpen}
                 onCopy={handleCopy}
-                onShareLink={handleShareLink}
                 copied={copiedId === spell.id}
                 copyFailed={copyFailedId === spell.id}
-                linkCopied={linkCopiedId === spell.id}
                 loadingAction={loadingId === spell.id ? loadingAction : null}
               />
             ))}
@@ -712,8 +731,12 @@ export default function PromptGrimoire({ incantations = [] }) {
             <div className="empty-state py-20 text-center">
               <Sparkle size={56} className="sparkle-pink mx-auto mb-4" />
               <p className="font-display mb-2 text-3xl">No scrolls found</p>
-              <p className="font-body text-lg">The librarian shrugs. Try API, mobile, Tauri, or clear the search.</p>
-              {query && <button type="button" className="btn-fat mt-5" onClick={() => setQuery("")}>Clear search</button>}
+              <p className="font-body text-lg">The librarian shrugs. Try a different search or clear your filters.</p>
+              <button type="button" className="btn-fat mt-5" onClick={() => {
+                setQuery("");
+                setKind("all");
+                setRarity("all");
+              }}>Clear filters</button>
             </div>
           )}
         </div>
@@ -731,7 +754,7 @@ export default function PromptGrimoire({ incantations = [] }) {
               </p>
               <h2 id="council-title" className="font-display text-3xl leading-tight md:text-4xl">Add a Prompt to the Codex</h2>
               <p className="font-body mt-3 max-w-3xl text-lg leading-relaxed">
-                If you want to add a prompt to the codex, or think the stack of a spell could be improved, open a PR and add it to the tome.
+                If you want to add a prompt to the codex, or think a spell or cantrip could use a better stack, open a PR and add it to the tome.
               </p>
             </div>
             <a

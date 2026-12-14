@@ -1,0 +1,137 @@
+---
+import { findPrompt, promptLinks, siteName } from "../../catalog";
+import Head from "../../components/Head.astro";
+import { SchoolIcon } from "../../components/PromptGrimoire.jsx";
+import "../../styles/global.css";
+
+const entry = await findPrompt(Astro.params.id);
+if (!entry) return new Response("Prompt not found", { status: 404 });
+const { data } = entry;
+const prompt = (entry.body ?? "").trim();
+const { pageUrl, markdownUrl } = promptLinks(data.id);
+const title = `${data.title} | ${data.subtitle} | ${siteName}`;
+const description = `${data.effect} Copy this ${data.stack[0]} prompt for Claude or Codex.`;
+const schema = {
+  "@type": "CreativeWork",
+  name: data.title,
+  headline: data.subtitle,
+  description,
+  url: new URL(pageUrl, Astro.site),
+  image: new URL(`/og/${data.id}.png`, Astro.site),
+  keywords: data.stack,
+  inLanguage: "en",
+  encoding: {
+    "@type": "MediaObject",
+    contentUrl: new URL(markdownUrl, Astro.site),
+    encodingFormat: "text/markdown",
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head {title} {description} {schema} id={data.id} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("pfm-theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+  </head>
+  <body class="cartoon-sky">
+    <main class={`rarity-${data.rarity}`}>
+      <a class="home" href="/">← {siteName}</a>
+      <article>
+        <header>
+          <div class="glyph-badge modal-glyph"><SchoolIcon kind={data.icon} className="h-9 w-9" /></div>
+          <div>
+            <p class="modal-kicker">{data.kind} · {data.school}</p>
+            <h1>{data.title}</h1>
+          </div>
+        </header>
+        <section>
+          <h2 class="font-display">{data.subtitle}</h2>
+          <p>{data.effect}</p>
+          <p>{data.summary}</p>
+          <p><strong>Stack</strong> · {data.stack.join(" · ")}</p>
+          <p><strong>You'll need</strong> · {data.reagents.join(", ")}</p>
+          <nav aria-label="Prompt actions">
+            <button hidden class="btn-fat lime" data-copy="prompt">Copy prompt</button>
+            <button hidden class="btn-fat" data-copy="link" data-path={pageUrl}>Copy link</button>
+            <a class="btn-pill" href={markdownUrl}>Markdown ↗</a>
+          </nav>
+          <p role="status" aria-live="polite"></p>
+          <h2 class="font-display">Prompt for Claude or Codex</h2>
+          <pre id="prompt" class="font-mono">{prompt}</pre>
+        </section>
+      </article>
+    </main>
+    <script>
+      const status = document.querySelector('[role="status"]')!;
+      const prompt = document.querySelector("#prompt")!;
+      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+        button.hidden = false;
+        button.onclick = async () => {
+          const link = button.dataset.copy === "link";
+          const url = new URL(button.dataset.path ?? "/", location.origin).href;
+          try {
+            await navigator.clipboard.writeText(link ? url : prompt.textContent!);
+            status.textContent = link ? "Link copied!" : "Prompt copied!";
+          } catch {
+            status.textContent = link ? "Copy the URL from your address bar." : "Select the prompt below to copy it manually.";
+          }
+        };
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  body { min-height: 100vh; overflow: visible; }
+  main { position: relative; width: min(56rem, 91%); margin: auto; padding: 2rem 0 4rem; }
+  .home { font-weight: 900; font-size: 1.1rem; }
+  .home:hover { text-decoration: underline; }
+  article {
+    margin-top: 1.5rem;
+    border: 4px solid var(--outline);
+    border-radius: 1.6rem;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 7px 8px var(--outline);
+    overflow: hidden;
+    --pad: clamp(1rem, 4vw, 2.6rem);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: var(--pad);
+    background: var(--r);
+    border-bottom: 4px solid var(--outline);
+  }
+  .modal-kicker { font-size: .8rem; }
+  h1 { font: 400 clamp(1.7rem, 5vw, 3.5rem)/1.08 "Titan One", sans-serif; text-wrap: balance; }
+  section { padding: var(--pad); font-size: 1.1rem; }
+  h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.2; text-wrap: balance; }
+  p { max-width: 72ch; }
+  section p { margin-top: .7rem; }
+  nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-block: 1.5rem; }
+  nav :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+  [hidden] { display: none; }
+  [role=status]:not(:empty) { margin-bottom: 1rem; font-weight: 900; }
+  pre {
+    margin-top: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: .93rem;
+    line-height: 1.7;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 1rem;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+  @media (max-width: 34rem) {
+    header { gap: .8rem; }
+    nav { gap: .75rem; }
+    .btn-fat { padding-inline: .75rem; }
+  }
+</style>

@@ -1,42 +1,35 @@
 ---
 import { getCollection } from "astro:content";
+import { promptLinks, siteName } from "../catalog";
+import Head from "../components/Head.astro";
 import PromptGrimoire from "../components/PromptGrimoire.jsx";
 import "../styles/global.css";
 
-const title = "Prompts for Mere Mortals";
-const description =
-  "A curated library of opinionated AI coding prompts for Kilo, Codex, Claude, and friends. Pick a stack, copy a prompt, and start with stronger defaults.";
-const canonical = "https://promptsformortals.com/";
-const socialImage = `${canonical}og-image.png`;
-const incantations: Array<Record<string, unknown>> = (await getCollection("incantations"))
-  .map(({ data }) => ({ ...data, promptUrl: `/api/incantations/${encodeURIComponent(data.id)}.json` }));
+const title = `${siteName} | AI coding prompts for Claude and Codex`;
+const description = "Copy a coding prompt for Claude or Codex. Choose a full project spell or a short cantrip for browser games, AI agents, generative art, and data exploration.";
+const order = ["static", "game", "web", "art", "agent", "mobile", "api", "data", "cli", "desktop", "extension", "bot"];
+const incantations = (await getCollection("incantations"))
+  .map(({ data }) => ({ ...data, ...promptLinks(data.id) }))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+const schema = {
+  "@type": "CollectionPage",
+  name: siteName,
+  description,
+  url: Astro.site,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: incantations.map(({ title, pageUrl }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: title,
+      url: new URL(pageUrl, Astro.site),
+    })),
+  },
+};
 ---
-
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={socialImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Prompts for Mere Mortals, opinionated AI coding prompts in a colorful grimoire style." />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content="Prompts for Mere Mortals, opinionated AI coding prompts in a colorful grimoire style." />
-    <meta name="theme-color" content="#15102a" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" />
-    <title>{title}</title>
-  </head>
+  <head><Head {title} {description} {schema} /></head>
   <body>
     <PromptGrimoire incantations={incantations} client:load />
   </body>

@@ -1,0 +1,39 @@
+---
+import { promptLinks, siteName } from "../catalog";
+
+interface Props {
+  title: string;
+  description: string;
+  schema: Record<string, unknown>;
+  id?: string;
+}
+const { title, description, schema, id } = Astro.props;
+const canonical = new URL(id ? promptLinks(id).pageUrl : "/", Astro.site);
+const socialImage = new URL(id ? `/og/${id}.png` : "/og-image.png", Astro.site);
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap.xml" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Prompt index for language models" />
+{id && <link rel="alternate" type="text/markdown" href={promptLinks(id).markdownUrl} title="Prompt in Markdown" />}
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={id ? "article" : "website"} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={title} />
+<meta name="theme-color" content="#15102a" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...schema }).replace(/</g, "\\u003c")} />

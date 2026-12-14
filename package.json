@@ -5,10 +5,10 @@
   "private": true,
   "packageManager": "pnpm@10.18.0",
   "scripts": {
-    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "dev": "node scripts/social-previews.mjs && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "node scripts/social-previews.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "deploy": "ASTRO_TELEMETRY_DISABLED=1 astro build && wrangler deploy",
+    "deploy": "pnpm run build && wrangler deploy",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check"
   },
   "dependencies": {
@@ -28,9 +28,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@napi-rs/canvas": "0.1.92",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "typescript": "^5.9.3",
-    "wrangler": "^4.93.0"
+    "wrangler": "^4.93.0",
+    "yaml": "2.9.0"
   }
 }
