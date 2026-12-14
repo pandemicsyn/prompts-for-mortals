@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { promptLinks, siteName } from "../../catalog";
+import { supportsBeachside } from "../../beachside";
 import Head from "../../components/Head.astro";
 import { SchoolIcon } from "../../components/PromptGrimoire.jsx";
 import "../../styles/global.css";
@@ -17,15 +18,17 @@ const topics: Record<string, [string, string, string]> = {
   game: ["Three.js browser game", "art", "mobile"],
   art: ["p5.js generative art", "game", "data"],
   agent: ["Cloudflare AI agent", "bot", "api"],
-  api: ["Hono API on Cloudflare Workers", "web", "bot"],
+  api: ["Hono API on Cloudflare Workers", "web", "sandbox"],
+  sandbox: ["Beachside sandbox setup", "cli", "web"],
   mobile: ["Expo React Native app", "desktop", "api"],
   desktop: ["Tauri desktop app", "cli", "mobile"],
   extension: ["WXT browser extension", "desktop", "web"],
-  cli: ["Go CLI with Cobra", "desktop", "data"],
+  cli: ["Go CLI with Cobra", "desktop", "sandbox"],
   bot: ["Discord bot on Cloudflare Workers", "agent", "api"],
   data: ["DuckDB-Wasm data explorer", "art", "extension"],
 };
 const [topic, ...ids] = topics[data.id] ?? [data.subtitle];
+const sandbox = supportsBeachside(data.id) && catalog.find(item => item.data.id === "sandbox")?.body?.trim();
 const title = `${topic} prompt for Claude and Codex`;
 const related = catalog
   .filter(item => item !== entry)
@@ -79,7 +82,10 @@ const schema = {
             <button hidden class="btn-fat lime" data-copy="prompt">Copy prompt</button>
             <button hidden class="btn-fat" data-copy="link" data-path={pageUrl}>Copy link</button>
             <a class="btn-pill" href={markdownUrl}>Markdown ↗</a>
+            {sandbox && <button hidden class="btn-pill" data-copy="sandbox" data-guide={sandbox}>Copy with Beachside</button>}
           </nav>
+          {sandbox && <p class="sandbox-note">Want an isolated build? <strong>Copy with Beachside</strong> includes <a href="/prompts/sandbox/">sandbox instructions</a> for your agent. Nothing runs when you copy.</p>}
+          {data.id === "sandbox" && <p class="sandbox-note"><a href="https://beachside.run/setup.md">Setup guide</a> · <a href="https://beachside.run/docs/agents/skills/">Beachside agent skills</a></p>}
           <p role="status" aria-live="polite"></p>
           <h2 class="font-display">Prompt for Claude or Codex</h2>
           <pre id="prompt" class="font-mono">{prompt}</pre>
@@ -103,6 +109,7 @@ const schema = {
       </aside>
     </main>
     <script>
+      import { withBeachside } from "../../beachside";
       const status = document.querySelector('[role="status"]')!;
       const prompt = document.querySelector("#prompt")!;
       for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
@@ -111,8 +118,10 @@ const schema = {
           const link = button.dataset.copy === "link";
           const url = new URL(button.dataset.path ?? "/", location.origin).href;
           try {
-            await navigator.clipboard.writeText(link ? url : prompt.textContent!);
-            status.textContent = link ? "Link copied!" : "Prompt copied!";
+            const guide = button.dataset.guide;
+            const text = prompt.textContent!;
+            await navigator.clipboard.writeText(link ? url : guide ? withBeachside(text, guide) : text);
+            status.textContent = link ? "Link copied!" : guide ? "Prompt copied with Beachside instructions!" : "Prompt copied!";
           } catch {
             status.textContent = link ? "Copy the URL from your address bar." : "Select the prompt below to copy it manually.";
           }
@@ -153,6 +162,8 @@ const schema = {
   section p { margin-top: .7rem; }
   nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-block: 1.5rem; }
   nav :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+  .sandbox-note { font-size: 1rem; margin-bottom: 1.5rem; }
+  .sandbox-note a { font-weight: 900; text-decoration: underline; }
   [hidden] { display: none; }
   [role=status]:not(:empty) { margin-bottom: 1rem; font-weight: 900; }
   pre {

@@ -7,8 +7,10 @@ import "../styles/global.css";
 
 const title = `${siteName} | AI coding prompts for Claude and Codex`;
 const description = "Copy a coding prompt for Claude or Codex. Choose a full project spell or a short cantrip for browser games, AI agents, generative art, and data exploration.";
-const order = ["static", "game", "web", "art", "agent", "mobile", "api", "data", "cli", "desktop", "extension", "bot"];
-const incantations = (await getCollection("incantations"))
+const order = ["static", "game", "web", "art", "agent", "mobile", "api", "data", "sandbox", "cli", "desktop", "extension", "bot"];
+const catalog = await getCollection("incantations");
+const sandbox = catalog.find(entry => entry.data.id === "sandbox")?.body?.trim();
+const incantations = catalog
   .map(({ data }) => ({ ...data, ...promptLinks(data.id) }))
   .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const schema = {
@@ -31,6 +33,6 @@ const schema = {
 <html lang="en">
   <head><Head {title} {description} {schema} /></head>
   <body>
-    <PromptGrimoire incantations={incantations} client:load />
+    <PromptGrimoire incantations={incantations} sandbox={sandbox} client:load />
   </body>
 </html>

@@ -6,6 +6,12 @@
 
 Try a **spell** to [start a blog with Astro](https://promptsformortals.com/prompts/static/) or [build a full-stack app](https://promptsformortals.com/prompts/web/). For a smaller project, cast a **cantrip** to [make a Three.js game](https://promptsformortals.com/prompts/game/) or [paint with p5.js](https://promptsformortals.com/prompts/art/).
 
+## Cast in a sandbox
+
+Use [The Pocket Dimension](https://promptsformortals.com/prompts/sandbox/) for an existing project. On a website, web app, API, game or generative art prompt, **Copy with Beachside** includes sandbox instructions for Claude or Codex. Copying creates no resources.
+
+Agents can run `beachside skill` to read the installed CLI’s guide. If the CLI is missing, start with [Beachside setup](https://beachside.run/setup.md). To make the guide discoverable in future sessions, run `beachside skill setup` as described in [Beachside’s agent skills guide](https://beachside.run/docs/agents/skills/).
+
 ## Development
 
 ```sh

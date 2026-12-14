@@ -15,6 +15,10 @@ Read the starter matrix in [references/incantations.md](references/incantations.
 
 Ask for the project goal if missing. Ask follow-ups only when the answer materially changes the implementation. When a user leaves a creative choice open, pick a concrete example and proceed.
 
+## Optional Beachside sandbox
+
+Only use Beachside when requested. For an existing project, choose `sandbox`. For a new build in Beachside, keep the project starter and apply the [sandbox instructions](references/incantations.md#sandbox) as its execution environment. First read `beachside skill` on the host. If unavailable, consult [setup.md](https://beachside.run/setup.md) and ask before installing. Keep these discovery steps in any handoff to another agent.
+
 ## Build the first working feature
 
 1. Inspect the workspace. For new JavaScript projects use strict TypeScript and pnpm. Before create, dlx or dependency installation, include the project in the parent `pnpm-workspace.yaml` with `minimumReleaseAge: 4320` and `resolutionMode: highest`. Preserve existing workspace entries and stricter age limits. Never add age exclusions. Pin compatible releases outside the cutoff. If blocked, identify the package and earliest eligible date. For Go use modules and run `go mod tidy` after dependency changes.
