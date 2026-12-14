@@ -16,6 +16,8 @@ export function SchoolIcon({ kind, className = "w-7 h-7" }) {
   switch (kind) {
     case "sandbox":
       return <svg {...props}><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10M8 5l9 5" /></svg>;
+    case "roblox":
+      return <svg {...props}><path d="M2 20h5v-5h5v-5h5V4m0 0 5 2-5 2M3 8h5M5.5 5.5v5" /></svg>;
     case "game":
       return <svg {...props}><path d="M8 6h8q4 0 5 6l1 5c.6 3-2.5 4-4.5 2L14 15H10l-3.5 4c-2 2-5.1 1-4.5-2l1-5q1-6 5-6Z" /><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" /></svg>;
     case "agent":

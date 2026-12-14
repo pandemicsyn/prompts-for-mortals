@@ -7,7 +7,7 @@ import "../styles/global.css";
 
 const title = `${siteName} | AI coding prompts for Claude and Codex`;
 const description = "Copy a coding prompt for Claude or Codex. Choose a full project spell or a short cantrip for browser games, AI agents, generative art, and data exploration.";
-const order = ["static", "game", "web", "art", "agent", "mobile", "api", "data", "sandbox", "cli", "desktop", "extension", "bot"];
+const order = ["static", "game", "roblox", "web", "art", "agent", "mobile", "api", "data", "sandbox", "cli", "desktop", "extension", "bot"];
 const catalog = await getCollection("incantations");
 const sandbox = catalog.find(entry => entry.data.id === "sandbox")?.body?.trim();
 const incantations = catalog

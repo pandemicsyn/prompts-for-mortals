@@ -15,6 +15,7 @@ Choose by the primary user action. Use the matrix stack together with the matchi
 | `extension` | The Browser Enchantment | Chrome extension, Firefox extension, popup, content script, options page | WXT, React, TypeScript, Tailwind, Manifest V3 | Browser extension packages |
 | `bot` | The Messenger Spirit | Discord bot, slash command, interaction endpoint | Hono, Cloudflare Workers, discord-interactions, D1 or KV | Cloudflare Workers |
 | `game` | The Pocket Arcade | 3D browser game, arcade, touch controls | Three.js, Vite, TypeScript, Rapier, Howler.js | Cloudflare Workers static assets |
+| `roblox` | The Skybound Steps | Roblox obby, obstacle course, Roblox platformer | Roblox Studio, Luau, Studio MCP | Local Studio playtest |
 | `agent` | The Clockwork Golem | AI agent, tool calls, scheduled tasks | Cloudflare Agents SDK, Workers AI, Durable Objects, TypeScript | Cloudflare Workers |
 | `art` | The Living Canvas | generative art, seeded animation, interactive canvas | p5.js, WebGL, Vite, TypeScript | Local browser |
 | `data` | The Scrying Glass | local data explorer, SQL, CSV, JSON, Parquet | DuckDB-Wasm, Observable Plot, React, Vite, TypeScript | Local browser |
@@ -109,6 +110,12 @@ Keep each cantrip focused on one experience. Use Vitest for new JS projects. In 
 - Await Rapier initialization before the first physics step. Choose one core move. Use procedural geometry, fixed-step physics, keyboard and touch input, and audio after interaction.
 - Include mute, reduced motion, pause on focus loss, a local best score and instant restart. Test scoring and restart, then play at desktop and phone sizes.
 
+### `roblox`
+
+- Follow [Studio MCP setup](https://create.roblox.com/docs/studio/mcp). Confirm the active place before editing. Use native parts, strict Luau and built-in controls. Skip external scaffolding and Beachside.
+- Build three stretches of five obstacles. Introduce fading tiles, moving platforms and rotating beams progressively. Track each player's checkpoint on the server after 5 and 10, with a finish at 15.
+- Play through without shortcuts. Verify falls, touch controls and two players at different checkpoints. Show screenshots and distinguish tested behavior from unverified steps. Ask before publishing.
+
 ### `agent`
 
 - Bind Workers AI as `AI`. Authorize HTTP and WebSocket requests before forwarding to a per-user SQLite-backed Durable Object. Define one job and start with a manual run. Bound time and tool calls, persist per-user progress and schedule only recurring work.
@@ -133,7 +140,7 @@ Keep each cantrip focused on one experience. Use Vitest for new JS projects. In 
 ## Ambiguity Rules
 
 - “Dashboard for my CSV files” fits `data` when files stay on the device. A shared dashboard with accounts fits `web`.
-- Choose `game` for scoring, obstacles and retries, and `art` for a visual composition users remix or export.
+- Choose `roblox` for a Roblox Studio platformer or obby. In a browser, choose `game` for scoring, obstacles and retries, and `art` for a visual composition users remix or export.
 - Choose `bot` for Discord command handling. Choose `agent` when the core job needs stateful tool use and approvals, even if Discord is one input.
 - If the user asks for a marketing site with a contact form, choose `static` unless they need auth, billing, or a database.
 - If the user asks for a dashboard with users, teams, billing, or transactional email, choose `web`.
