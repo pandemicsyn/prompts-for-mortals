@@ -23,4 +23,4 @@ Use Three.js, Vite, strict TypeScript, Rapier for physics and Howler.js for soun
 - Use `@dimforge/rapier3d-compat` and await `RAPIER.init()` before creating the world. Build a distinctive world from simple geometry. Keep the player visible, cap pixel density on phones and step physics at a fixed rate. Pause when the tab loses focus.
 - Start audio on the first interaction. Include mute and reduced motion.
 
-Before feature work, add a check script for type checks, lint, format checks and Vitest. Test scoring and restart, then play a full round at desktop and phone sizes. Run pnpm check and pnpm build. Show me how to play locally. For Cloudflare Workers, include `cf` 1.x as a dev dependency and document `pnpm exec cf deploy ./dist` for the built static assets. Publish only on request.
+Before feature work, add a check script for type checks, lint, format checks and Vitest. Test scoring and restart, then play a full round at desktop and phone sizes. Run pnpm check and pnpm build. Show me how to play locally. If I want to share the game online, help me publish it to Cloudflare or Netlify. Only deploy when I ask.

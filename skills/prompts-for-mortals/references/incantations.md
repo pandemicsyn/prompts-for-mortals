@@ -14,7 +14,7 @@ Choose by the primary user action. Use the matrix stack together with the matchi
 | `desktop` | The Desktop Familiar | native desktop app, macOS app, Windows app, Linux app, tray, native menus | Tauri 2, Rust, Vite, React, TypeScript, Tailwind | Tauri build artifacts |
 | `extension` | The Browser Enchantment | Chrome extension, Firefox extension, popup, content script, options page | WXT, React, TypeScript, Tailwind, Manifest V3 | Browser extension packages |
 | `bot` | The Messenger Spirit | Discord bot, slash command, interaction endpoint | Hono, Cloudflare Workers, discord-interactions, D1 or KV | Cloudflare Workers |
-| `game` | The Pocket Arcade | 3D browser game, arcade, touch controls | Three.js, Vite, TypeScript, Rapier, Howler.js | Cloudflare Workers static assets |
+| `game` | The Pocket Arcade | 3D browser game, arcade, touch controls | Three.js, Vite, TypeScript, Rapier, Howler.js | Local browser, optionally Cloudflare or Netlify |
 | `roblox` | The Skybound Steps | Roblox obby, obstacle course, Roblox platformer | Roblox Studio, Luau, Studio MCP | Local Studio playtest |
 | `music` | The Arcane Orchestra | drum machine, beat maker, step sequencer | Tone.js, Web Audio, Vite, TypeScript | Local browser |
 | `video` | The Moving Picture | rendered video, title sequence, motion graphics | Remotion, React, TypeScript | Local MP4 and poster PNG |
@@ -110,6 +110,7 @@ Keep each cantrip focused on one experience. For music and video, check Node and
 
 ### `game`
 
+- Show how to play locally. Only if asked to share online, help publish to Cloudflare or Netlify.
 - Await Rapier initialization before the first physics step. Choose one core move. Use procedural geometry, fixed-step physics, keyboard and touch input, and audio after interaction.
 - Include mute, reduced motion, pause on focus loss, a local best score and instant restart. Test scoring and restart, then play at desktop and phone sizes.
 
@@ -153,7 +154,7 @@ Keep each cantrip focused on one experience. For music and video, check Node and
 ### `sandbox`
 
 - For shell access use `beachside-cli`. Run `beachside skill` on the host for version-matched commands. See [agent skills](https://beachside.run/docs/agents/skills.md), [setup](https://beachside.run/setup.md) and the [docs index](https://beachside.run/llms.txt). The separate `beachside` SDK skill is for writing integrations.
-- Check `beachside doctor --json` and `beachside providers --json`. Identify the user’s configured host (for example, boxd or Freestyle). If none is configured, ask which provider they use. Confirm provider costs and lifetime before provisioning. Exclude secrets from uploads, use the lockfile, run the requested checks, and ask before public exposure.
+- Check `beachside doctor --json` and `beachside providers --json`. Identify the user’s configured host (for example, boxd or Freestyle). If none is configured, ask which provider they prefer. For a free start, suggest [Freestyle’s free plan](https://www.freestyle.sh/pricing) or [boxd’s starter credit](https://boxd.sh/pricing). Check limits and explain potential charges before helping connect their choice. Confirm provider costs and lifetime before provisioning. Exclude secrets from uploads, use the lockfile, run the requested checks, and ask before public exposure.
 - Report the sandbox ID, expiry, how to reconnect and how to remove it. Check state before retrying. Verify removal unless the user requested continued access.
 
 ## Ambiguity Rules

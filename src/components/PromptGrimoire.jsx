@@ -1,3 +1,4 @@
+import SandboxToggle from "./SandboxToggle";
 import { matchesPrompt, searchTerms } from "../search";
 import { supportsBeachside, withBeachside } from "../beachside";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -332,6 +333,7 @@ function SpellCard({ spell, onOpen, onCopy, copied, copyFailed, loadingAction })
 function Modal({ spell, onClose, sandbox }) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [useSandbox, setUseSandbox] = useState(false);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -367,9 +369,11 @@ function Modal({ spell, onClose, sandbox }) {
 
   if (!spell) return null;
 
-  const copy = async (useSandbox = false) => {
-    const ok = await copyPrompt(useSandbox ? withBeachside(spell.prompt, sandbox) : spell.prompt);
-    setCopied(ok && (useSandbox ? "sandbox" : "prompt"));
+  const eligible = sandbox && supportsBeachside(spell.id);
+  const text = eligible && useSandbox ? withBeachside(spell.prompt, sandbox) : spell.prompt;
+  const copy = async () => {
+    const ok = await copyPrompt(text);
+    setCopied(ok);
     setCopyError(!ok);
     setTimeout(() => {
       setCopied(false);
@@ -456,23 +460,25 @@ function Modal({ spell, onClose, sandbox }) {
           <div className="mb-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <h4 className="font-display section-title text-xl"><span className="text-gold" aria-hidden="true">✦</span> The Incantation</h4>
-              {sandbox && supportsBeachside(spell.id) && <button type="button" className="btn-pill" onClick={() => copy(true)}>
-                {copied === "sandbox" ? "CLI instructions copied!" : "Copy with Beachside CLI"}
-              </button>}
-              <button onClick={() => copy()} className={`btn-fat ${copied === "prompt" ? "lime" : ""}`} type="button" aria-describedby="copy-status">
-                {copyError ? "Copy failed" : copied === "prompt" ? "Inscribed" : "Copy Scroll"}
+              <button onClick={copy} className={`btn-fat ${copied ? "lime" : ""}`} type="button" aria-describedby="copy-status">
+                {copyError ? "Copy failed" : copied ? "Inscribed" : "Copy Scroll"}
               </button>
             </div>
             <p id="copy-status" className="sr-only" aria-live="polite">
-              {copyError ? "Copy failed. Select the prompt text and copy it manually." : copied === "sandbox" ? "Prompt copied with Beachside CLI instructions." : copied ? "Prompt copied." : ""}
+              {copyError ? "Copy failed. Select the prompt text and copy it manually." : copied ? "Prompt copied." : ""}
             </p>
-            <pre className="incantation-block max-h-[420px] overflow-y-auto p-5 md:p-6">{spell.prompt}</pre>
+            {eligible && <SandboxToggle onChange={event => {
+              setUseSandbox(event.target.checked);
+              setCopied(false);
+              setCopyError(false);
+            }} />}
+            <pre id="prompt" key={String(useSandbox)} className="incantation-block max-h-[420px] overflow-y-auto p-5 md:p-6">{text}</pre>
           </div>
 
           <div className="chunky-sm cast-note p-5">
             <h4 className="font-display section-title mb-2.5 text-xl"><span className="text-pink" aria-hidden="true">♥</span> How to Cast</h4>
             <ol className="font-body modal-list list-decimal space-y-1.5 pl-5">
-              <li>Press <strong>Copy Scroll</strong> above.{sandbox && supportsBeachside(spell.id) && <> Or choose <strong>Copy with Beachside CLI</strong> to include instructions for managing a <a className="underline" href="/prompts/sandbox/">sandbox hosted by your provider</a>.</>}</li>
+              <li>Press <strong>Copy Scroll</strong> above.</li>
               <li>Open Claude or Codex.</li>
               <li>Paste the incantation and describe what you want to build.</li>
               <li>Run it, then review the proposed work before approving changes.</li>
@@ -793,7 +799,7 @@ export default function PromptGrimoire({ incantations = [], sandbox }) {
 
       <Footer />
 
-      <Modal spell={open} onClose={handleClose} sandbox={sandbox} />
+      <Modal key={open?.id} spell={open} onClose={handleClose} sandbox={sandbox} />
     </div>
   );
 }

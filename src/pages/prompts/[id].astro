@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { promptLinks, siteName } from "../../catalog";
+import SandboxToggle from "../../components/SandboxToggle.jsx";
 import { supportsBeachside } from "../../beachside";
 import Head from "../../components/Head.astro";
 import { SchoolIcon } from "../../components/PromptGrimoire.jsx";
@@ -86,12 +87,11 @@ const schema = {
             <button hidden class="btn-fat lime" data-copy="prompt">Copy prompt</button>
             <button hidden class="btn-fat" data-copy="link" data-path={pageUrl}>Copy link</button>
             <a class="btn-pill" href={markdownUrl}>Markdown ↗</a>
-            {sandbox && <button hidden class="btn-pill" data-copy="sandbox" data-guide={sandbox}>Copy with Beachside CLI</button>}
           </nav>
-          {sandbox && <p class="sandbox-note">Your provider hosts the sandbox. This option adds <a href="/prompts/sandbox/">Beachside CLI instructions</a> for your agent. Copying creates no resources.</p>}
           {data.id === "sandbox" && <p class="sandbox-note"><a href="https://beachside.run/setup.md">Setup guide</a> · <a href="https://beachside.run/docs/agents/skills/">Beachside agent skills</a></p>}
           <p role="status" aria-live="polite"></p>
           <h2 class="font-display">Prompt for Claude or Codex</h2>
+          {sandbox && <SandboxToggle guide={sandbox} />}
           <pre id="prompt" class="font-mono">{prompt}</pre>
         </section>
       </article>
@@ -113,19 +113,30 @@ const schema = {
       </aside>
     </main>
     <script>
-      import { withBeachside } from "../../beachside";
+      import { bindSandboxHelp, withBeachside } from "../../beachside";
       const status = document.querySelector('[role="status"]')!;
       const prompt = document.querySelector("#prompt")!;
+      const option = document.querySelector<HTMLElement>(".sandbox-option");
+      if (option) {
+        const original = prompt.textContent!;
+        const toggle = option.querySelector("input")!;
+        bindSandboxHelp(option.querySelector("button"));
+        toggle.checked = false;
+        toggle.onchange = () => {
+          prompt.textContent = toggle.checked ? withBeachside(original, option.dataset.guide!) : original;
+          status.textContent = "";
+        };
+        option.hidden = false;
+      }
       for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
         button.hidden = false;
         button.onclick = async () => {
           const link = button.dataset.copy === "link";
           const url = new URL(button.dataset.path ?? "/", location.origin).href;
           try {
-            const guide = button.dataset.guide;
             const text = prompt.textContent!;
-            await navigator.clipboard.writeText(link ? url : guide ? withBeachside(text, guide) : text);
-            status.textContent = link ? "Link copied!" : guide ? "Beachside CLI instructions included!" : "Prompt copied!";
+            await navigator.clipboard.writeText(link ? url : text);
+            status.textContent = link ? "Link copied!" : "Prompt copied!";
           } catch {
             status.textContent = link ? "Copy the URL from your address bar." : "Select the prompt below to copy it manually.";
           }
