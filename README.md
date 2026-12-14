@@ -43,7 +43,11 @@ Use `kind: "cantrip"` for short, focused builds. Entries default to `spell`. Kee
 
 Use `topics` for short labels shown on cards and `aliases` for alternate search terms people might type.
 
-The collection also powers the [prompt index](https://promptsformortals.com/llms.txt), [full prompt collection](https://promptsformortals.com/llms-full.txt), and [sitemap](https://promptsformortals.com/sitemap.xml). The dev and build commands generate social previews at `/og/<id>.png` from prompt metadata. Restart the dev server after changing preview text.
+The collection also powers the [prompt index](https://promptsformortals.com/llms.txt), [full prompt collection](https://promptsformortals.com/llms-full.txt), and [sitemap](https://promptsformortals.com/sitemap.xml).
+
+### Social previews
+
+Add a finished 1200 × 630 PNG at `src/assets/social/<id>.png` to customize a prompt's share card. The dev and build commands use that artwork when available. Missing, unreadable or incorrectly sized images fall back to a card generated from the prompt metadata. Both versions use the same `/og/<id>.png` URL. Restart the dev server after changing artwork or preview text.
 
 ## Companion Skill
 

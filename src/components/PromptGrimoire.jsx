@@ -504,10 +504,12 @@ function Footer() {
           <Sparkle size={28} className="sparkle-pink spin-slow" />
         </div>
         <p className="font-body text-base leading-relaxed md:text-lg">
-          Compiled with reverence at <strong>promptsformortals.com</strong>.
+          Compiled with reverence by <a className="font-black underline" href="https://x.com/pandemicsyn">@pandemicsyn</a> at <strong>promptsformortals.com</strong>.
           <br />Read the scroll, describe your idea, then review what your assistant changes.
         </p>
-        <p className="mt-5">Already use a sandbox provider? <a className="font-black underline" href="/prompts/sandbox/">Manage your sandbox</a> with the <a className="font-black underline" href="https://beachside.run/">Beachside CLI</a>.</p>
+        <p className="mt-5">
+          <a className="font-black underline" href="/prompts/sandbox/">Run these in a sandbox</a> from providers like boxd.sh and Freestyle via <a className="font-black underline" href="https://beachside.run/">Beachside CLI</a>.
+        </p>
         <p className="caption mt-6">Made for the normal folk, that just want to vibe.</p>
       </div>
     </footer>

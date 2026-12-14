@@ -12,6 +12,22 @@ for (const [family, weight] of [["titan-one", 400], ["nunito", 900]]) {
 const template = await readFile("public/og-image.svg", "utf8");
 const artwork = template.replace(/<text\b[^>]*>[^<]*<\/text>/g, "");
 
+async function customPreview(id) {
+  const path = `src/assets/social/${id}.png`;
+  try {
+    const bytes = await readFile(path);
+    if (!bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex"))) {
+      throw new Error("Expected a PNG");
+    }
+    const image = await loadImage(bytes);
+    if (image.width !== 1200 || image.height !== 630) throw new Error("Expected 1200 × 630 pixels");
+    return bytes;
+  } catch (error) {
+    if (error.code !== "ENOENT") console.warn(`${path}: ${error.message}. Using generated preview.`);
+    return null;
+  }
+}
+
 async function preview(path, first, second, subtitle, footer, cantrip = false) {
   const canvas = createCanvas(1200, 630);
   const ctx = canvas.getContext("2d");
@@ -44,9 +60,15 @@ for (const file of await readdir(directory, { recursive: true })) {
   const source = await readFile(`${directory}/${file}`, "utf8");
   const { id, title, subtitle, kind } = parse(source.split(/^---\s*$/m, 2)[1]);
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Invalid prompt ID in ${file}`);
+  const output = `public/og/${id}.png`;
+  const custom = await customPreview(id);
+  if (custom) {
+    await writeFile(output, custom);
+    continue;
+  }
   const words = title.split(" ");
   const last = words.pop();
   const cantrip = kind === "cantrip";
-  await preview(`public/og/${id}.png`, words.join(" "), last, subtitle,
+  await preview(output, words.join(" "), last, subtitle,
     `${cantrip ? "Cantrip" : "Spell"}  •  Prompts for Mere Mortals`, cantrip);
 }
